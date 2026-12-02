@@ -47,13 +47,17 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,30,60,.12)}
 .item img{aspect-ratio:600/849;object-fit:cover;width:100%}.item div{padding:16px 18px 20px}
 .item h3{font-size:19px;margin:0 0 6px}.item p{font-size:14px;color:var(--soft);margin:0}
+.filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px MS;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px MS;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+[hidden]{display:none!important}
+.tag{display:inline-block;font:600 11px MS;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .center{text-align:center}.mt{margin-top:26px}
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
 footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
 .crumb{font-size:14px;color:var(--soft);padding-top:22px}.crumb a{color:var(--soft)}
 @media(max-width:820px){.hero,.two{grid-template-columns:1fr}.hero .cover{max-width:250px;margin:0 auto;order:-1}nav a{margin-left:14px}section{padding:40px 0}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Riaccendi la fiamma in 30 giorni", "bookFormat": "https://schema.org/EBook", "inLanguage": "it", "author": {"@type": "Organization", "name": "KAO Psicologia", "url": "https://www.youtube.com/@KAOPSICOLOGIA"}, "image": "https://kaopsicologia.it/img/intimita.webp", "description": "Ritrova l'intimità con il tuo partner, senza accuse né pressioni, e tornate a desiderarvi. Un ebook da fare, non solo da leggere.", "url": "https://kaopsicologia.it/ebook/intimita/", "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://kaopsicologia.gumroad.com/l/intimita"}}</script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">KAO <b>PSICOLOGIA</b></a><nav><a href="/#ebook">Ebook</a><a href="https://www.youtube.com/@KAOPSICOLOGIA" rel="noopener">YouTube</a></nav></div></header>
-<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › Riaccendi la fiamma in 30 giorni</div>
+<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › <a href="/argomenti/coppia/">Coppia e amore</a> › Riaccendi la fiamma in 30 giorni</div>
 <div class="wrap hero"><div>
   <div class="eyebrow">Ebook · KAO Psicologia</div>
   <h1>Riaccendi la fiamma <i>in 30 giorni</i></h1>
@@ -77,5 +81,8 @@ footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(
 <section class="final"><div class="wrap narrow"><h2>Di nuovo vicini, di nuovo voi</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="https://kaopsicologia.gumroad.com/l/intimita" rel="noopener">Voglio l&#x27;ebook →</a></div></section>
 <section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt"><a class="item" href="/ebook/amato/"><img src="/img/amato.webp" alt="" loading="lazy"><div><h3>Finalmente ti senti amato in 8 settimane</h3></div></a><a class="item" href="/ebook/stareacasa/"><img src="/img/stareacasa.webp" alt="" loading="lazy"><div><h3>Il bello di stare a casa</h3></div></a><a class="item" href="/ebook/distanza/"><img src="/img/distanza.webp" alt="" loading="lazy"><div><h3>Il coraggio di scegliere la distanza</h3></div></a></div></div></section>
 <footer><div class="wrap">© 2026 KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="https://www.youtube.com/@KAOPSICOLOGIA" rel="noopener">Canale YouTube</a></div></footer>
-<script>document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
+<script>var F='',Q='';function fl(){var n=0;document.querySelectorAll('#lista .item').forEach(function(i){var ok=(!F||i.dataset.arg==F)&&(!Q||Q.split(' ').every(function(w){return i.dataset.cerca.indexOf(w)>-1}));i.hidden=!ok;if(ok)n++});var z=document.getElementById('nessuno');if(z)z.hidden=n>0}
+var c=document.getElementById('cerca');if(c)c.addEventListener('input',function(){Q=c.value.toLowerCase().trim();fl()});
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');F=b.dataset.f;fl()})});
+document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
 v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video KAO Psicologia"></iframe>';});});</script></body></html>

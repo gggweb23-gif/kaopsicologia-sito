@@ -47,6 +47,10 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,30,60,.12)}
 .item img{aspect-ratio:600/849;object-fit:cover;width:100%}.item div{padding:16px 18px 20px}
 .item h3{font-size:19px;margin:0 0 6px}.item p{font-size:14px;color:var(--soft);margin:0}
+.filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px MS;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px MS;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+[hidden]{display:none!important}
+.tag{display:inline-block;font:600 11px MS;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .center{text-align:center}.mt{margin-top:26px}
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
 footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
@@ -60,5 +64,8 @@ footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(
 <p><b>Font:</b> i caratteri sono caricati da questo sito, senza servizi esterni.</p>
 <p>Per qualsiasi domanda puoi scriverci dai commenti del <a href="https://www.youtube.com/@KAOPSICOLOGIA" rel="noopener">canale YouTube</a>.</p></div></section>
 <footer><div class="wrap">© 2026 KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="https://www.youtube.com/@KAOPSICOLOGIA" rel="noopener">Canale YouTube</a></div></footer>
-<script>document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
+<script>var F='',Q='';function fl(){var n=0;document.querySelectorAll('#lista .item').forEach(function(i){var ok=(!F||i.dataset.arg==F)&&(!Q||Q.split(' ').every(function(w){return i.dataset.cerca.indexOf(w)>-1}));i.hidden=!ok;if(ok)n++});var z=document.getElementById('nessuno');if(z)z.hidden=n>0}
+var c=document.getElementById('cerca');if(c)c.addEventListener('input',function(){Q=c.value.toLowerCase().trim();fl()});
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');F=b.dataset.f;fl()})});
+document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
 v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video KAO Psicologia"></iframe>';});});</script></body></html>

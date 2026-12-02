@@ -59,13 +59,19 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,30,60,.12)}
 .item img{aspect-ratio:600/849;object-fit:cover;width:100%}.item div{padding:16px 18px 20px}
 .item h3{font-size:19px;margin:0 0 6px}.item p{font-size:14px;color:var(--soft);margin:0}
+.filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px MS;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px MS;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+[hidden]{display:none!important}\n.tag{display:inline-block;font:600 11px MS;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .center{text-align:center}.mt{margin-top:26px}
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
 footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
 .crumb{font-size:14px;color:var(--soft);padding-top:22px}.crumb a{color:var(--soft)}
 @media(max-width:820px){.hero,.two{grid-template-columns:1fr}.hero .cover{max-width:250px;margin:0 auto;order:-1}nav a{margin-left:14px}section{padding:40px 0}}"""
 
-JS = """document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
+JS = """var F='',Q='';function fl(){var n=0;document.querySelectorAll('#lista .item').forEach(function(i){var ok=(!F||i.dataset.arg==F)&&(!Q||Q.split(' ').every(function(w){return i.dataset.cerca.indexOf(w)>-1}));i.hidden=!ok;if(ok)n++});var z=document.getElementById('nessuno');if(z)z.hidden=n>0}
+var c=document.getElementById('cerca');if(c)c.addEventListener('input',function(){Q=c.value.toLowerCase().trim();fl()});
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');F=b.dataset.f;fl()})});
+document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
 v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video KAO Psicologia"></iframe>';});});"""
 
 
@@ -90,6 +96,7 @@ def testo_puro(h):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
 
 
+ARG_NOMI = {'coppia': 'Coppia e amore', 'famiglia': 'Famiglia e infanzia', 'carattere': 'Conoscersi e carattere'}
 li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)   # testi gia' in HTML semplice (<b>)
 url_ebook = lambda x: f"/ebook/{x['slug']}/"
 
@@ -105,7 +112,7 @@ for x in E:
           "description": descr, "url": DOM + url,
           "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": x['link']}}
     altri = [y for y in E if y is not x][:3]
-    corpo = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › {e(tit)}</div>
+    corpo = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › <a href="/argomenti/{x['argomento']}/">{e(ARG_NOMI[x['argomento']])}</a> › {e(tit)}</div>
 <div class="wrap hero"><div>
   <div class="eyebrow">Ebook · KAO Psicologia</div>
   <h1>{e(t['titolo1'])} <i>{e(t['titolo2'])}</i></h1>
@@ -130,14 +137,43 @@ for x in E:
 <section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt">{''.join(f'<a class="item" href="{url_ebook(y)}"><img src="/img/{y["slug"]}.webp" alt="" loading="lazy"><div><h3>{e(y["t"]["titolo1"])} {e(y["t"]["titolo2"])}</h3></div></a>' for y in altri)}</div></div></section>"""
     scrivi(f"ebook/{x['slug']}/index.html", pagina(f"{tit} – Ebook | KAO Psicologia", descr, url, corpo, ld, f"/img/{x['slug']}.webp"))
 
-# home
+# 2 dic (Giorgio): collane per argomento, con ricerca e filtro, per far trovare subito l'ebook giusto (anche da Google, ricerca a coda lunga)
+ARG = {'coppia': ('Coppia e amore', "Intimità, amori che si spengono, legami che restano: capire cosa succede nella coppia e ritrovare vicinanza."),
+       'famiglia': ('Famiglia e infanzia', "Quello che portiamo dall'infanzia: genitori difficili, litigi, distanza, sentirsi amati e la calma di chi ha vissuto troppo."),
+       'carattere': ('Conoscersi e carattere', "Tratti, abitudini e sensibilità che raccontano chi sei: capirli per viverli meglio, senza sentirti sbagliato.")}
+ARG_EXTRA = {k: v for k, v in ARG.items()}
+for x in E:
+    if x.get('argomento') not in ARG:
+        ARG[x['argomento']] = (x['argomento'].capitalize(), '')
+
+
+def scheda(x):
+    tit = f"{x['t']['titolo1']} {x['t']['titolo2']}"
+    cerca = (tit + ' ' + x['video'] + ' ' + testo_puro(x['t']['lead']) + ' ' + ' '.join(c['t'] for c in x['t']['capitoli'])).lower()
+    return (f'<a class="item" href="{url_ebook(x)}" data-arg="{x["argomento"]}" data-cerca="{e(cerca)}"><img src="/img/{x["slug"]}.webp" alt="Copertina: {e(tit)}" loading="lazy">'
+            f'<div><span class="tag">{e(ARG[x["argomento"]][0])}</span><h3>{e(tit)}</h3><p>{e(testo_puro(x["t"]["lead"])[:110])}…</p></div></a>')
+
+
+FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cerca un tema: ansia, coppia, genitori, casa…" aria-label="Cerca un ebook">'
+          f'<div class="chips"><button class="chip on" data-f="">Tutti</button>' + ''.join(f'<button class="chip" data-f="{k}">{e(v[0])}</button>' for k, v in ARG.items()) + '</div>'
+          '<p id="nessuno" hidden>Nessun ebook su questo tema, per ora. Prova un\'altra parola o guarda tutti gli ebook.</p></div>')
+
 corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
 <div class="eyebrow">KAO Psicologia</div><h1>La psicologia di tutti i giorni, <i>spiegata semplice</i></h1>
 <p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
 <p class="mt"><a class="btn" href="#ebook">Scopri gli ebook</a> <a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Canale YouTube</a></p></div></div>
-<section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2><div class="grid mt">
-{''.join(f'<a class="item" href="{url_ebook(x)}"><img src="/img/{x["slug"]}.webp" alt="Copertina: {e(x["t"]["titolo1"])} {e(x["t"]["titolo2"])}" loading="lazy"><div><h3>{e(x["t"]["titolo1"])} {e(x["t"]["titolo2"])}</h3><p>{e(testo_puro(x["t"]["lead"])[:110])}…</p></div></a>' for x in E)}
+<section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2>{FILTRO}<div class="grid mt" id="lista">
+{''.join(scheda(x) for x in E)}
+</div>
+<h2 class="center mt" style="margin-top:56px">Le collane per argomento</h2><div class="grid mt">
+{''.join(f'<a class="item" href="/argomenti/{k}/"><div><h3>{e(v[0])}</h3><p>{e(v[1])}</p><p class="mt"><b>{sum(1 for x in E if x["argomento"] == k)} ebook →</b></p></div></a>' for k, v in ARG.items())}
 </div></div></section>"""
+for k, v in ARG.items():
+    xs = [x for x in E if x['argomento'] == k]
+    c = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › {e(v[0])}</div>
+<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow"><div class="eyebrow">Collana · KAO Psicologia</div><h1>{e(v[0])}</h1><p class="lead">{e(v[1])}</p></div></div>
+<section class="alt"><div class="wrap"><div class="grid">{''.join(scheda(x) for x in xs)}</div></div></section>"""
+    scrivi(f'argomenti/{k}/index.html', pagina(f'{v[0]} – Ebook di psicologia | KAO Psicologia', v[1][:155], f'/argomenti/{k}/', c))
 ld = {"@context": "https://schema.org", "@type": "Organization", "name": "KAO Psicologia", "url": DOM, "sameAs": [CANALE]}
 scrivi('index.html', pagina('KAO Psicologia – Ebook di psicologia di tutti i giorni', "Gli ebook di KAO Psicologia: l'approfondimento di ogni video, scritto con lo sguardo di uno psicologo, con capitoli chiari e riflessioni guidate.", '/', corpo, ld))
 
@@ -150,7 +186,7 @@ scrivi('privacy/index.html', pagina('Privacy | KAO Psicologia', 'Informativa pri
 
 scrivi('404.html', pagina('Pagina non trovata | KAO Psicologia', 'Pagina non trovata.', '/404.html', '<section><div class="wrap narrow center"><h1>Pagina non trovata</h1><p><a class="btn" href="/">Vai agli ebook</a></p></div></section>'))
 scrivi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-       + ''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{OGGI}</lastmod></url>' for u in ['/'] + [url_ebook(x) for x in E] + ['/privacy/']) + '</urlset>\n')
+       + ''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{OGGI}</lastmod></url>' for u in ['/'] + [url_ebook(x) for x in E] + [f'/argomenti/{k}/' for k in ARG] + ['/privacy/']) + '</urlset>\n')
 scrivi('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 scrivi('CNAME', 'kaopsicologia.it\n')
 print('sito generato:', len(E), 'ebook')
