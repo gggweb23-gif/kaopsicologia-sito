@@ -1484,5 +1484,155 @@
   "link": "https://kaopsicologia.gumroad.com/l/senzaamore",
   "argomento": "coppia",
   "checkout": "https://kaopsicologia.gumroad.com/l/senzaamore?wanted=true"
+ },
+ {
+  "slug": "fuoriposto",
+  "nome": "non_agio_gente",
+  "titolo": "Perché tra la gente ti senti fuori posto",
+  "video_id": "yerufrqoQVU",
+  "video": "La psicologia delle persone che NON si sentono a proprio agio con la gente",
+  "tipo": "APPROFONDIMENTO",
+  "t": {
+   "tipo": "APPROFONDIMENTO",
+   "etichetta": "Ebook",
+   "titolo1": "Perché tra la gente",
+   "titolo2": "ti senti fuori posto",
+   "lead": "Scopri perché dopo una serata piacevole ti senti svuotato, cosa dice di te e come goderti le persone a modo tuo. Un ebook da vivere, non solo da leggere.",
+   "chips": [
+    "<b>8</b> capitoli",
+    "<b>8</b> riflessioni guidate",
+    "<b>7</b> giorni per conoscerti"
+   ],
+   "cta": "Voglio l'ebook",
+   "riconosci_titolo": "Ti riconosci in almeno una di queste?",
+   "riconosci": [
+    "A cena con gli amici, a un certo punto la mente va sul balcone, anche se stai bene con loro.",
+    "Dopo una festa piacevole torni a casa svuotato, e ti serve silenzio per ritrovarti.",
+    "Noti dettagli, toni di voce e silenzi che agli altri sembrano sfuggire.",
+    "Ti chiedi perché gli altri sembrano rilassati e tu no."
+   ],
+   "riconosci_nota": "Non è un difetto e non è antipatia: è il modo in cui il tuo sistema nervoso elabora ciò che vive. Questo ebook ti spiega <b>cosa dice di te</b> e come <b>goderti le persone a modo tuo</b>.",
+   "video_titolo": "Nel video lo spunto, nell'ebook tutto il perché",
+   "video": "La psicologia delle persone che NON si sentono a proprio agio con la gente",
+   "video_nota": "Non ripete il video: approfondisce ogni argomento e ti aiuta a riconoscerti.",
+   "nel_video": [
+    "perché alcune persone si sentono a disagio anche tra amici;",
+    "la sensibilità e il cervello che «scansiona» l'ambiente;",
+    "perché il tempo da soli ricarica."
+   ],
+   "nel_manuale_titolo": "Nell'ebook, in più",
+   "nel_manuale": [
+    "il perché di ogni aspetto, spiegato con la psicologia;",
+    "8 riflessioni guidate da 10 minuti per conoscerti meglio;",
+    "la differenza tra sensibilità, ansia e timidezza;",
+    "con chi e dove il tuo sistema respira;",
+    "un capitolo per chi sente che il disagio è diventato un peso;",
+    "un piano di 7 giorni, una piccola attività al giorno."
+   ],
+   "ottieni": [
+    {
+     "ico": "🌅",
+     "h": "Ti capisci di più",
+     "p": "Scopri perché ti senti fuori posto anche dove stai bene: non è un difetto, è un modo di sentire."
+    },
+    {
+     "ico": "🔋",
+     "h": "Energia che ritorna",
+     "p": "Impari a ricaricarti senza sensi di colpa e a dosare le serate a modo tuo."
+    },
+    {
+     "ico": "🤝",
+     "h": "Persone che ti somigliano",
+     "p": "Riconosci con chi e dove stai davvero bene, e scegli i momenti che ti fanno sentire a casa."
+    }
+   ],
+   "dentro": "Ogni capitolo approfondisce un argomento del video e ti spiega il perché con la psicologia e con esempi di vita vera. Poi una breve riflessione di 10 minuti, con un foglio e una penna, ti aiuta a riconoscerti.",
+   "capitoli": [
+    {
+     "t": "Perché ti senti fuori posto anche tra amici",
+     "ex": "una serata raccontata come una telecamera"
+    },
+    {
+     "t": "Il tuo sistema nervoso e la sensibilità: una radio con pochi filtri",
+     "ex": "tre dettagli che hai notato solo tu"
+    },
+    {
+     "t": "Il cervello in modalità scansione",
+     "ex": "un controllo gentile a metà serata"
+    },
+    {
+     "t": "Empatia intensa: sentire molto, e non sempre accorgersene",
+     "ex": "quello che assorbi e quello che è tuo"
+    },
+    {
+     "t": "Perché il tempo da solo ti ricarica",
+     "ex": "i tuoi cinque modi veri per ricaricarti"
+    },
+    {
+     "t": "Sensibilità, ansia o timidezza: tre cose diverse",
+     "ex": "tre colonne per darti il nome giusto"
+    },
+    {
+     "t": "Con chi e dove il tuo sistema respira",
+     "ex": "i tuoi tre cerchi di persone"
+    },
+    {
+     "t": "Quando diventa un peso: riconoscerlo e chiedere aiuto",
+     "ex": "un piccolo esperimento per questa settimana"
+    }
+   ],
+   "percorso_intro": "Bastano circa 20 minuti al giorno. Ecco cosa aspettarti.",
+   "percorso": [
+    {
+     "q": "Giorni 1-7",
+     "p": "Un capitolo al giorno con la sua riflessione."
+    },
+    {
+     "q": "Giorni 8-14",
+     "p": "Il piano di 7 giorni in fondo all'ebook, una piccola attività al giorno."
+    },
+    {
+     "q": "Dopo 2 settimane",
+     "p": "Rileggi i tuoi appunti: vedi quante cose hai scoperto di te."
+    },
+    {
+     "q": "Dopo 30 giorni",
+     "p": "Rifai la riflessione del capitolo 1 e confronta: ti accorgi di quanto ti conosci meglio."
+    }
+   ],
+   "per_te": [
+    "ti senti spesso un po' fuori posto tra la gente, anche con chi ti vuole bene;",
+    "dopo le serate ti senti svuotato e vuoi capire perché;",
+    "ti piace una lettura chiara, con piccole attività da fare."
+   ],
+   "non_e": "Non è un corso per diventare l'anima della festa. È un ebook divulgativo di psicologia che ti aiuta a conoscerti e a vivere le persone a modo tuo: <b>non sostituisce il parere di uno psicologo</b>.",
+   "faq": [
+    {
+     "q": "In che formato lo ricevo?",
+     "a": "Un PDF che scarichi subito dopo il pagamento. Lo ricevi anche per email, così lo ritrovi quando vuoi."
+    },
+    {
+     "q": "Posso leggerlo sul telefono?",
+     "a": "Sì: è impaginato per essere comodo su telefono, tablet e computer."
+    },
+    {
+     "q": "E se il disagio mi pesa davvero tanto?",
+     "a": "L'ultimo capitolo è dedicato proprio a questo: ti aiuta a riconoscere quando il disagio è diventato un peso e a capire come chiedere aiuto a un professionista."
+    },
+    {
+     "q": "Posso avere un rimborso?",
+     "a": "Trattandosi di un prodotto digitale scaricabile subito, non sono previsti rimborsi dopo l'acquisto."
+    },
+    {
+     "q": "Chi c'è dietro?",
+     "a": "KAO Psicologia, il canale YouTube che racconta la psicologia di tutti i giorni in modo semplice. Questo ebook approfondisce il video «La psicologia delle persone che NON si sentono a proprio agio con la gente»."
+    }
+   ],
+   "chiusura": "Goditi le persone, a modo tuo"
+  },
+  "desc": "<p>A cena con gli amici, a un certo punto la mente va sul balcone. Dopo una serata piacevole torni a casa svuotato e ti chiedi perché gli altri sembrano così rilassati. La verità è un'altra: sentirsi un po' fuori posto tra la gente non è un difetto, è il modo in cui il tuo sistema nervoso elabora ciò che vive.</p><p>Questo ebook ti spiega <strong>cosa dice di te</strong>: la tua sensibilità, il cervello che «scansiona» l'ambiente, l'empatia intensa, perché il tempo da solo ti ricarica, e <strong>come goderti le persone a modo tuo</strong>.</p><p><strong>COSA TROVI DENTRO</strong></p><ul>\n<li>8 capitoli che approfondiscono gli argomenti del video, spiegati con la psicologia e con esempi di vita di tutti i giorni</li>\n<li>8 riflessioni guidate da 10 minuti per conoscerti meglio</li>\n<li>Un capitolo per chi sente che il disagio è diventato un peso e vuole cambiare</li>\n<li>Un piano di 7 giorni, una piccola attività al giorno</li>\n<li>Cosa aspettarti e quando: dopo 2 settimane e dopo 30 giorni</li>\n<li>44 pagine illustrate, da leggere anche sul telefono</li>\n</ul><p><strong>PER CHI È</strong></p><ul>\n<li>Per chi si sente spesso un po' fuori posto tra la gente, anche con chi gli vuole bene</li>\n<li>Per chi dopo le serate si sente svuotato e vuole capire perché</li>\n</ul><p><strong>COSA OTTIENI</strong></p><p>Capisci perché ti senti fuori posto anche dove stai bene, impari a ricaricarti senza sensi di colpa e riconosci con chi e dove stai davvero bene.</p><p><strong>FORMATO</strong></p><p>Ebook PDF, scaricabile subito dopo l'acquisto.</p><p><em>È l'approfondimento del video di KAO Psicologia «La psicologia delle persone che NON si sentono a proprio agio con la gente». Ha scopo divulgativo e non sostituisce il parere di uno psicologo.</em></p>",
+  "link": "https://kaopsicologia.gumroad.com/l/fuoriposto",
+  "argomento": "carattere",
+  "checkout": "https://kaopsicologia.gumroad.com/l/fuoriposto?wanted=true"
  }
 ]
