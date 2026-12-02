@@ -57,7 +57,9 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
 .item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:.2s}
 .item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,30,60,.12)}
-.item img{aspect-ratio:600/849;object-fit:cover;width:100%}.item div{padding:16px 18px 20px}
+.item img{aspect-ratio:600/849;object-fit:cover;width:100%}.item>div{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+.cta{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.prezzo{font:700 18px PF;white-space:nowrap}
+.btn.mini{font-size:13px;padding:10px 14px;box-shadow:none;white-space:nowrap}.item:hover .btn.mini{background:var(--acc2)}
 .item h3{font-size:19px;margin:0 0 6px}.item p{font-size:14px;color:var(--soft);margin:0}
 .filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px MS;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px MS;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -134,7 +136,7 @@ for x in E:
 <div class="card"><h3>Cosa non è</h3><p>{t['non_e']}</p></div></div></section>
 <section><div class="wrap narrow"><h2 class="center">Domande frequenti</h2>{''.join(f'<details><summary>{e(f["q"])}</summary><p>{f["a"]}</p></details>' for f in t['faq'])}</div></section>
 <section class="final"><div class="wrap narrow"><h2>{e(t['chiusura'])}</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a></div></section>
-<section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt">{''.join(f'<a class="item" href="{url_ebook(y)}"><img src="/img/{y["slug"]}.webp" alt="" loading="lazy"><div><h3>{e(y["t"]["titolo1"])} {e(y["t"]["titolo2"])}</h3></div></a>' for y in altri)}</div></div></section>"""
+<section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt">{''.join(f'<a class="item" href="{url_ebook(y)}"><img src="/img/{y["slug"]}.webp" alt="" loading="lazy"><div><h3>{e(y["t"]["titolo1"])} {e(y["t"]["titolo2"])}</h3><div class="cta"><span class="prezzo">9,99 €</span><span class="btn mini">Scopri l\'ebook →</span></div></div></a>' for y in altri)}</div></div></section>"""
     scrivi(f"ebook/{x['slug']}/index.html", pagina(f"{tit} – Ebook | KAO Psicologia", descr, url, corpo, ld, f"/img/{x['slug']}.webp"))
 
 # 2 dic (Giorgio): collane per argomento, con ricerca e filtro, per far trovare subito l'ebook giusto (anche da Google, ricerca a coda lunga)
@@ -151,7 +153,8 @@ def scheda(x):
     tit = f"{x['t']['titolo1']} {x['t']['titolo2']}"
     cerca = (tit + ' ' + x['video'] + ' ' + testo_puro(x['t']['lead']) + ' ' + ' '.join(c['t'] for c in x['t']['capitoli'])).lower()
     return (f'<a class="item" href="{url_ebook(x)}" data-arg="{x["argomento"]}" data-cerca="{e(cerca)}"><img src="/img/{x["slug"]}.webp" alt="Copertina: {e(tit)}" loading="lazy">'
-            f'<div><span class="tag">{e(ARG[x["argomento"]][0])}</span><h3>{e(tit)}</h3><p>{e(testo_puro(x["t"]["lead"])[:110])}…</p></div></a>')
+            f'<div><span class="tag">{e(ARG[x["argomento"]][0])}</span><h3>{e(tit)}</h3><p>{e(testo_puro(x["t"]["lead"])[:110])}…</p>'
+            f'<div class="cta"><span class="prezzo">9,99 €</span><span class="btn mini">Scopri l\'ebook →</span></div></div></a>')
 
 
 FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cerca un tema: ansia, coppia, genitori, casa…" aria-label="Cerca un ebook">'
