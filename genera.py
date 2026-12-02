@@ -116,7 +116,7 @@ for x in E:
     ld = {"@context": "https://schema.org", "@type": "Book", "name": tit, "bookFormat": "https://schema.org/EBook", "inLanguage": "it",
           "author": {"@type": "Organization", "name": "KAO Psicologia", "url": CANALE}, "image": f"{DOM}/img/{x['slug']}.webp",
           "description": descr, "url": DOM + url,
-          "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": x['link']}}
+          "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": x['checkout']}}
     altri = [y for y in E if y is not x][:3]
     corpo = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › <a href="/argomenti/{x['argomento']}/">{e(ARG_NOMI[x['argomento']])}</a> › {e(tit)}</div>
 <div class="wrap hero"><div>
@@ -124,7 +124,7 @@ for x in E:
   <h1>{e(t['titolo1'])} <i>{e(t['titolo2'])}</i></h1>
   <p class="lead">{t['lead']}</p>
   <div class="price">9,99 €<small>Ebook PDF · download immediato</small></div>
-  <a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a>
+  <a class="btn" href="{x['checkout']}" rel="noopener">{e(t['cta'])} →</a>
 </div><div class="cover"><img src="/img/{x['slug']}.webp" alt="Copertina dell'ebook {e(tit)}" width="600" height="849"></div></div>
 <section class="alt"><div class="wrap narrow"><h2>{e(t['riconosci_titolo'])}</h2><ul class="check">{li(t['riconosci'])}</ul><p class="mt">{t['riconosci_nota']}</p></div></section>
 <section><div class="wrap narrow"><h2>Guarda il video: <i>{e(x['video'])}</i></h2><p class="lead">{t['video_nota']}</p>{video}
@@ -135,11 +135,11 @@ for x in E:
 </div></div></section>
 <section><div class="wrap narrow"><h2>Dentro l'ebook</h2><p class="lead">{t['dentro']}</p>
 <ol class="chap">{''.join(f'<li><b>{e(c["t"])}</b><span>{box}: {e(c["ex"])}</span></li>' for c in t['capitoli'])}</ol>
-<p class="center mt"><a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a></p></div></section>
+<p class="center mt"><a class="btn" href="{x['checkout']}" rel="noopener">{e(t['cta'])} →</a></p></div></section>
 <section class="alt"><div class="wrap two"><div class="card"><h3>È per te se…</h3><ul class="check">{li(t['per_te'])}</ul></div>
 <div class="card"><h3>Cosa non è</h3><p>{t['non_e']}</p></div></div></section>
 <section><div class="wrap narrow"><h2 class="center">Domande frequenti</h2>{''.join(f'<details><summary>{e(f["q"])}</summary><p>{f["a"]}</p></details>' for f in t['faq'])}</div></section>
-<section class="final"><div class="wrap narrow"><h2>{e(t['chiusura'])}</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a></div></section>
+<section class="final"><div class="wrap narrow"><h2>{e(t['chiusura'])}</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="{x['checkout']}" rel="noopener">{e(t['cta'])} →</a></div></section>
 <section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt">{''.join(f'<a class="item" href="{url_ebook(y)}"><img src="/img/{y["slug"]}.webp" alt="" loading="lazy"><div><h3>{e(y["t"]["titolo1"])} {e(y["t"]["titolo2"])}</h3><div class="cta"><span class="prezzo">9,99 €</span><span class="btn mini">Scopri l\'ebook →</span></div></div></a>' for y in altri)}</div></div></section>"""
     scrivi(f"ebook/{x['slug']}/index.html", pagina(f"{tit} – Ebook | KAO Psicologia", descr, url, corpo, ld, f"/img/{x['slug']}.webp"))
 
