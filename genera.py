@@ -64,7 +64,7 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px MS;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px MS;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 [hidden]{display:none!important}\n.tag{display:inline-block;font:600 11px MS;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.center{text-align:center}.mt{margin-top:26px}
+.bottoni{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}\n.center{text-align:center}.mt{margin-top:26px}
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
 footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
 .crumb{font-size:14px;color:var(--soft);padding-top:22px}.crumb a{color:var(--soft)}
@@ -164,7 +164,7 @@ FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cer
 corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
 <div class="eyebrow">KAO Psicologia</div><h1>La psicologia di tutti i giorni, <i>spiegata semplice</i></h1>
 <p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
-<p class="mt"><a class="btn" href="#ebook">Scopri gli ebook</a> <a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Canale YouTube</a></p></div></div>
+<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a> <a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Canale YouTube</a></p></div></div>
 <section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2>{FILTRO}<div class="grid mt" id="lista">
 {''.join(scheda(x) for x in E)}
 </div>
