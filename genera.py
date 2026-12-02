@@ -168,13 +168,14 @@ FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cer
 corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
 <div class="eyebrow">KAO Psicologia</div><h1>La psicologia di tutti i giorni, <i>spiegata semplice</i></h1>
 <p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
-<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a></p><div class="mt">{FASCIA}</div></div></div>
+<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a></p></div></div>
 <section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2>{FILTRO}<div class="grid mt" id="lista">
 {''.join(scheda(x) for x in E)}
 </div>
 <h2 class="center mt" style="margin-top:56px">Le collane per argomento</h2><div class="grid mt">
 {''.join(f'<a class="item" href="/argomenti/{k}/"><div><h3>{e(v[0])}</h3><p>{e(v[1])}</p><p class="mt"><b>{sum(1 for x in E if x["argomento"] == k)} ebook →</b></p></div></a>' for k, v in ARG.items())}
-</div></div></section>"""
+</div></div></section>
+<section><div class="wrap">{FASCIA}</div></section>"""
 for k, v in ARG.items():
     xs = [x for x in E if x['argomento'] == k]
     c = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › {e(v[0])}</div>
