@@ -14,7 +14,7 @@ CAN = json.load(open(os.path.join(R, 'dati', 'canale.json')))   # iscritti reali
 ISCR = f"{(CAN['iscritti'] // 100) * 100:,}".replace(',', '.')
 FASCIA = (f'<div class="social"><img src="/img/icona.png" alt="" width="44" height="44"><div><b>Oltre {ISCR} persone</b> seguono KAO Psicologia su YouTube'
           f'<span>Ogni giorno un nuovo video sulla psicologia di tutti i giorni</span></div>'
-          f'<a class="btn yt" href="{CANALE}?sub_confirmation=1" rel="noopener">Iscriviti ▶</a></div>')
+          f'<a class="btn yt" href="{CANALE}?sub_confirmation=1" rel="noopener" aria-label="Iscriviti al canale YouTube"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#fff"/><path d="M10.5 5v8l7-4z" fill="#ff0000"/></svg><span>ISCRIVITI</span></a></div>')
 e = html.escape
 OGGI = datetime.date.today().isoformat()
 
@@ -66,7 +66,7 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 [hidden]{display:none!important}\n.tag{display:inline-block;font:600 11px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.social{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;max-width:620px;margin:0 auto}.social img{border-radius:50%}.social div{flex:1;font-size:15px;line-height:1.4}.social span{display:block;color:var(--soft);font-size:13px;margin-top:2px}.btn.yt{background:#e62117;font-size:15px;padding:11px 16px;box-shadow:none;white-space:nowrap}.btn.yt:hover{background:#b8170f}
+.social{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;max-width:620px;margin:0 auto}.social img{border-radius:50%}.social div{flex:1;font-size:15px;line-height:1.4}.social span{display:block;color:var(--soft);font-size:13px;margin-top:2px}.btn.yt{background:#ff0000;font:600 15px Roboto,Arial,sans-serif;letter-spacing:.03em;padding:10px 16px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2);white-space:nowrap;gap:9px}.btn.yt:hover{background:#cc0000}.social .btn.yt span{display:inline;color:#fff;font-size:15px;margin:0}
 @media(max-width:520px){.social{flex-wrap:wrap}.social .btn{width:100%;justify-content:center}}
 .bottoni{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}\n.center{text-align:center}.mt{margin-top:26px}
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
