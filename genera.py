@@ -10,6 +10,8 @@ R = os.path.dirname(os.path.abspath(__file__))
 DOM = 'https://kaopsicologia.it'
 CANALE = 'https://www.youtube.com/@KAOPSICOLOGIA'
 E = json.load(open(os.path.join(R, 'dati', 'ebook.json')))
+for _x in E:
+    _x['checkout'] = _x['link'] + '?wanted=true'   # 2 dic (Giorgio): dal sito si va DIRETTI al carrello, senza ripassare dalla landing
 CAN = json.load(open(os.path.join(R, 'dati', 'canale.json')))   # iscritti reali del canale, arrotondati per difetto (riprova sociale onesta)
 ISCR = f"{(CAN['iscritti'] // 100) * 100:,}".replace(',', '.')
 FASCIA = (f'<div class="social"><img src="/img/icona.png" alt="" width="44" height="44"><div><b>Oltre {ISCR} persone</b> seguono KAO Psicologia su YouTube'
