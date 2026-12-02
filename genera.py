@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""SITO KAO PSICOLOGIA (2 dic 2026, Giorgio): una pagina per ogni ebook, con il video incorporato e l'invito a comprare.
+Obiettivo: farsi trovare da Google (testo vero per ogni tema), portare visite al canale YouTube e vendere gli ebook.
+Chi arriva da YouTube va invece sulla pagina di vendita Gumroad (senza distrazioni).
+Dati: dati/ebook.json (generato dal motore degli ebook). Uso: python3 genera.py -> scrive le pagine nella cartella del sito.
+Niente cookie e niente servizi esterni finche' non si clicca il video: font nel sito, acquisto su Gumroad."""
+import html, json, os, re, datetime
+
+R = os.path.dirname(os.path.abspath(__file__))
+DOM = 'https://kaopsicologia.it'
+CANALE = 'https://www.youtube.com/@KAOPSICOLOGIA'
+E = json.load(open(os.path.join(R, 'dati', 'ebook.json')))
+e = html.escape
+OGGI = datetime.date.today().isoformat()
+
+CSS = """@font-face{font-family:PF;font-weight:700;src:url(/font/playfair-700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:PF;font-style:italic;font-weight:400;src:url(/font/playfair-400i.woff2) format('woff2');font-display:swap}
+@font-face{font-family:MS;font-weight:400;src:url(/font/montserrat-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:MS;font-weight:600;src:url(/font/montserrat-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:MS;font-weight:700;src:url(/font/montserrat-700.woff2) format('woff2');font-display:swap}
+:root{--bg:#fcfbf7;--card:#fff;--ink:#231d28;--soft:#5d5563;--acc:#c0157f;--acc2:#8a0f5b;--line:#ece6dc;--gold:#b08d3c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 MS,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 15px MS;letter-spacing:.28em;color:var(--ink);text-decoration:none}.logo b{color:var(--acc)}
+nav a{font:600 14px MS;color:var(--ink);text-decoration:none;margin-left:22px}nav a:hover{color:var(--acc)}
+h1,h2,h3{font-family:PF,Georgia,serif;font-weight:700;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h1 i,h2 i{font-weight:400;color:var(--acc)}h2{font-size:clamp(25px,3.4vw,34px)}h3{font-size:21px}
+.eyebrow{font:600 12px MS;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.lead{font-size:19px;color:var(--soft)}
+section{padding:56px 0}.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:48px 0 56px}
+.hero .cover img{border-radius:6px;box-shadow:0 18px 50px rgba(60,30,60,.18)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;text-decoration:none;font:700 17px MS;padding:16px 28px;border-radius:999px;box-shadow:0 8px 24px rgba(192,21,127,.25);transition:.2s}
+.btn:hover{background:var(--acc2);transform:translateY(-1px)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.price{font:700 30px PF;margin:18px 0 14px}.price small{font:500 14px MS;color:var(--soft);margin-left:8px}
+.check{list-style:none;padding:0;margin:0}.check li{padding-left:30px;position:relative;margin:10px 0}
+.check li:before{content:"";position:absolute;left:4px;top:9px;width:12px;height:7px;border-left:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(-45deg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.9}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.video .play span{width:84px;height:84px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.video .play span:after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.video .nota{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.chap{counter-reset:c;list-style:none;padding:0;margin:0}
+.chap li{counter-increment:c;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 64px;position:relative;margin:10px 0}
+.chap li:before{content:counter(c);position:absolute;left:18px;top:14px;font:700 24px PF;color:var(--acc)}
+.chap b{display:block;font-weight:600}.chap span{font-size:15px;color:var(--soft)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:.2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,30,60,.12)}
+.item img{aspect-ratio:600/849;object-fit:cover;width:100%}.item div{padding:16px 18px 20px}
+.item h3{font-size:19px;margin:0 0 6px}.item p{font-size:14px;color:var(--soft);margin:0}
+.center{text-align:center}.mt{margin-top:26px}
+.final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
+footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
+.crumb{font-size:14px;color:var(--soft);padding-top:22px}.crumb a{color:var(--soft)}
+@media(max-width:820px){.hero,.two{grid-template-columns:1fr}.hero .cover{max-width:340px;margin:0 auto;order:-1}nav a{margin-left:14px}section{padding:40px 0}}"""
+
+JS = """document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
+v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video KAO Psicologia"></iframe>';});});"""
+
+
+def pagina(titolo, descr, url, corpo, ld=None, img=None):
+    ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ''
+    og = f'<meta property="og:image" content="{DOM}{img}">' if img else ''
+    return f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(titolo)}</title><meta name="description" content="{e(descr)}"><link rel="canonical" href="{DOM}{url}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(titolo)}"><meta property="og:description" content="{e(descr)}"><meta property="og:url" content="{DOM}{url}">{og}
+<link rel="icon" href="/img/icona.png"><link rel="preload" href="/font/playfair-700.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style>{ld_html}</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">KAO <b>PSICOLOGIA</b></a><nav><a href="/#ebook">Ebook</a><a href="{CANALE}" rel="noopener">YouTube</a></nav></div></header>
+{corpo}
+<footer><div class="wrap">© {datetime.date.today().year} KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="{CANALE}" rel="noopener">Canale YouTube</a></div></footer>
+<script>{JS}</script></body></html>"""
+
+
+def scrivi(rel, testo):
+    p = os.path.join(R, rel); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w').write(testo)
+
+
+def testo_puro(h):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+
+
+li = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)   # testi gia' in HTML semplice (<b>)
+url_ebook = lambda x: f"/ebook/{x['slug']}/"
+
+for x in E:
+    t = x['t']; tit = f"{t['titolo1']} {t['titolo2']}"; url = url_ebook(x)
+    box = 'Riflessione' if t['tipo'] == 'APPROFONDIMENTO' else 'Esercizio'
+    descr = testo_puro(t['lead'])[:155]
+    video = (f'<div class="video" data-id="{x["video_id"]}" role="button" aria-label="Guarda il video">'
+             f'<img src="https://i.ytimg.com/vi/{x["video_id"]}/hqdefault.jpg" alt="Video: {e(x["video"])}" loading="lazy">'
+             f'<div class="play"><span></span></div><div class="nota">Il video si apre da YouTube quando lo avvii</div></div>') if x.get('video_id') else ''
+    ld = {"@context": "https://schema.org", "@type": "Book", "name": tit, "bookFormat": "https://schema.org/EBook", "inLanguage": "it",
+          "author": {"@type": "Organization", "name": "KAO Psicologia", "url": CANALE}, "image": f"{DOM}/img/{x['slug']}.webp",
+          "description": descr, "url": DOM + url,
+          "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": x['link']}}
+    altri = [y for y in E if y is not x][:3]
+    corpo = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › {e(tit)}</div>
+<div class="wrap hero"><div>
+  <div class="eyebrow">Ebook · KAO Psicologia</div>
+  <h1>{e(t['titolo1'])} <i>{e(t['titolo2'])}</i></h1>
+  <p class="lead">{t['lead']}</p>
+  <div class="price">9,99 €<small>Ebook PDF · download immediato</small></div>
+  <a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a>
+</div><div class="cover"><img src="/img/{x['slug']}.webp" alt="Copertina dell'ebook {e(tit)}" width="600" height="849"></div></div>
+<section class="alt"><div class="wrap narrow"><h2>{e(t['riconosci_titolo'])}</h2><ul class="check">{li(t['riconosci'])}</ul><p class="mt">{t['riconosci_nota']}</p></div></section>
+<section><div class="wrap narrow"><h2>Guarda il video: <i>{e(x['video'])}</i></h2><p class="lead">{t['video_nota']}</p>{video}
+<p class="center mt"><a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Iscriviti al canale YouTube</a></p></div></section>
+<section class="alt"><div class="wrap"><div class="two">
+  <div class="card"><h3>Nel video</h3><ul class="check">{li(t['nel_video'])}</ul></div>
+  <div class="card" style="border-color:var(--acc)"><h3>{e(t.get('nel_manuale_titolo', "Nell'ebook, in più"))}</h3><ul class="check">{li(t['nel_manuale'])}</ul></div>
+</div></div></section>
+<section><div class="wrap narrow"><h2>Dentro l'ebook</h2><p class="lead">{t['dentro']}</p>
+<ol class="chap">{''.join(f'<li><b>{e(c["t"])}</b><span>{box}: {e(c["ex"])}</span></li>' for c in t['capitoli'])}</ol>
+<p class="center mt"><a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a></p></div></section>
+<section class="alt"><div class="wrap two"><div class="card"><h3>È per te se…</h3><ul class="check">{li(t['per_te'])}</ul></div>
+<div class="card"><h3>Cosa non è</h3><p>{t['non_e']}</p></div></div></section>
+<section><div class="wrap narrow"><h2 class="center">Domande frequenti</h2>{''.join(f'<details><summary>{e(f["q"])}</summary><p>{f["a"]}</p></details>' for f in t['faq'])}</div></section>
+<section class="final"><div class="wrap narrow"><h2>{e(t['chiusura'])}</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="{x['link']}" rel="noopener">{e(t['cta'])} →</a></div></section>
+<section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt">{''.join(f'<a class="item" href="{url_ebook(y)}"><img src="/img/{y["slug"]}.webp" alt="" loading="lazy"><div><h3>{e(y["t"]["titolo1"])} {e(y["t"]["titolo2"])}</h3></div></a>' for y in altri)}</div></div></section>"""
+    scrivi(f"ebook/{x['slug']}/index.html", pagina(f"{tit} – Ebook | KAO Psicologia", descr, url, corpo, ld, f"/img/{x['slug']}.webp"))
+
+# home
+corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
+<div class="eyebrow">KAO Psicologia</div><h1>La psicologia di tutti i giorni, <i>spiegata semplice</i></h1>
+<p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
+<p class="mt"><a class="btn" href="#ebook">Scopri gli ebook</a> <a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Canale YouTube</a></p></div></div>
+<section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2><div class="grid mt">
+{''.join(f'<a class="item" href="{url_ebook(x)}"><img src="/img/{x["slug"]}.webp" alt="Copertina: {e(x["t"]["titolo1"])} {e(x["t"]["titolo2"])}" loading="lazy"><div><h3>{e(x["t"]["titolo1"])} {e(x["t"]["titolo2"])}</h3><p>{e(testo_puro(x["t"]["lead"])[:110])}…</p></div></a>' for x in E)}
+</div></div></section>"""
+ld = {"@context": "https://schema.org", "@type": "Organization", "name": "KAO Psicologia", "url": DOM, "sameAs": [CANALE]}
+scrivi('index.html', pagina('KAO Psicologia – Ebook di psicologia di tutti i giorni', "Gli ebook di KAO Psicologia: l'approfondimento di ogni video, scritto con lo sguardo di uno psicologo, con capitoli chiari e riflessioni guidate.", '/', corpo, ld))
+
+scrivi('privacy/index.html', pagina('Privacy | KAO Psicologia', 'Informativa privacy del sito KAO Psicologia.', '/privacy/', f"""<section><div class="wrap narrow"><h1>Privacy</h1>
+<p>Questo sito non usa cookie di profilazione né strumenti di statistica, e non raccoglie dati personali.</p>
+<p><b>Video:</b> le anteprime dei video sono immagini; il video YouTube si carica solo se lo avvii tu, dal dominio youtube-nocookie.com. Da quel momento vale l'informativa di Google/YouTube.</p>
+<p><b>Acquisti:</b> il pulsante di acquisto ti porta su Gumroad, che gestisce pagamento, fattura e invio dell'ebook secondo la sua informativa privacy. Noi riceviamo solo i dati necessari alla vendita.</p>
+<p><b>Font:</b> i caratteri sono caricati da questo sito, senza servizi esterni.</p>
+<p>Per qualsiasi domanda puoi scriverci dai commenti del <a href="{CANALE}" rel="noopener">canale YouTube</a>.</p></div></section>"""))
+
+scrivi('404.html', pagina('Pagina non trovata | KAO Psicologia', 'Pagina non trovata.', '/404.html', '<section><div class="wrap narrow center"><h1>Pagina non trovata</h1><p><a class="btn" href="/">Vai agli ebook</a></p></div></section>'))
+scrivi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+       + ''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{OGGI}</lastmod></url>' for u in ['/'] + [url_ebook(x) for x in E] + ['/privacy/']) + '</urlset>\n')
+scrivi('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
+scrivi('CNAME', 'kaopsicologia.it\n')
+print('sito generato:', len(E), 'ebook')
