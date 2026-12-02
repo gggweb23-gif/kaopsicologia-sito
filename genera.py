@@ -10,6 +10,11 @@ R = os.path.dirname(os.path.abspath(__file__))
 DOM = 'https://kaopsicologia.it'
 CANALE = 'https://www.youtube.com/@KAOPSICOLOGIA'
 E = json.load(open(os.path.join(R, 'dati', 'ebook.json')))
+CAN = json.load(open(os.path.join(R, 'dati', 'canale.json')))   # iscritti reali del canale, arrotondati per difetto (riprova sociale onesta)
+ISCR = f"{(CAN['iscritti'] // 100) * 100:,}".replace(',', '.')
+FASCIA = (f'<div class="social"><img src="/img/icona.png" alt="" width="44" height="44"><div><b>Oltre {ISCR} persone</b> seguono KAO Psicologia su YouTube'
+          f'<span>Ogni giorno un nuovo video sulla psicologia di tutti i giorni</span></div>'
+          f'<a class="btn yt" href="{CANALE}?sub_confirmation=1" rel="noopener">Iscriviti ▶</a></div>')
 e = html.escape
 OGGI = datetime.date.today().isoformat()
 
@@ -61,6 +66,8 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .filtri{max-width:760px;margin:22px auto 0;text-align:center}#cerca{width:100%;font:500 17px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:15px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none}#cerca:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.chip{font:600 14px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 [hidden]{display:none!important}\n.tag{display:inline-block;font:600 11px -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.social{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;max-width:620px;margin:0 auto}.social img{border-radius:50%}.social div{flex:1;font-size:15px;line-height:1.4}.social span{display:block;color:var(--soft);font-size:13px;margin-top:2px}.btn.yt{background:#e62117;font-size:15px;padding:11px 16px;box-shadow:none;white-space:nowrap}.btn.yt:hover{background:#b8170f}
+@media(max-width:520px){.social{flex-wrap:wrap}.social .btn{width:100%;justify-content:center}}
 .bottoni{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}\n.center{text-align:center}.mt{margin-top:26px}
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
 footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
@@ -121,7 +128,7 @@ for x in E:
 </div><div class="cover"><img src="/img/{x['slug']}.webp" alt="Copertina dell'ebook {e(tit)}" width="600" height="849"></div></div>
 <section class="alt"><div class="wrap narrow"><h2>{e(t['riconosci_titolo'])}</h2><ul class="check">{li(t['riconosci'])}</ul><p class="mt">{t['riconosci_nota']}</p></div></section>
 <section><div class="wrap narrow"><h2>Guarda il video: <i>{e(x['video'])}</i></h2><p class="lead">{t['video_nota']}</p>{video}
-<p class="center mt"><a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Iscriviti al canale YouTube</a></p></div></section>
+<div class="mt">{FASCIA}</div></div></section>
 <section class="alt"><div class="wrap"><div class="two">
   <div class="card"><h3>Nel video</h3><ul class="check">{li(t['nel_video'])}</ul></div>
   <div class="card" style="border-color:var(--acc)"><h3>{e(t.get('nel_manuale_titolo', "Nell'ebook, in più"))}</h3><ul class="check">{li(t['nel_manuale'])}</ul></div>
@@ -161,7 +168,7 @@ FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cer
 corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
 <div class="eyebrow">KAO Psicologia</div><h1>La psicologia di tutti i giorni, <i>spiegata semplice</i></h1>
 <p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
-<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a> <a class="btn sec" href="{CANALE}?sub_confirmation=1" rel="noopener">Canale YouTube</a></p></div></div>
+<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a></p><div class="mt">{FASCIA}</div></div></div>
 <section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2>{FILTRO}<div class="grid mt" id="lista">
 {''.join(scheda(x) for x in E)}
 </div>
