@@ -81,6 +81,10 @@ var c=document.getElementById('cerca');if(c)c.addEventListener('input',function(
 document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');F=b.dataset.f;fl()})});
 document.querySelectorAll('.video[data-id]').forEach(function(v){v.addEventListener('click',function(){
 v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video KAO Psicologia"></iframe>';});});"""
+# 3 dic (Giorgio): sapere da dove arriva ogni acquisto. Chi entra dal link in bio di Instagram/TikTok/Facebook porta ?utm_source=...;
+# il sito lo ricorda e lo passa ai link Gumroad (che registrano la fonte della vendita). Senza fonte = "sito".
+JS += """;(function(){try{var u=new URLSearchParams(location.search).get('utm_source');if(u)sessionStorage.setItem('fonte',u);var f=sessionStorage.getItem('fonte')||'sito';document.querySelectorAll('a[href*="gumroad.com"]').forEach(function(a){if(a.href.indexOf('utm_source=')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'utm_source='+encodeURIComponent(f)+'&utm_medium=social&utm_campaign=kao'})}catch(e){}})();"""
+
 
 
 def pagina(titolo, descr, url, corpo, ld=None, img=None):
