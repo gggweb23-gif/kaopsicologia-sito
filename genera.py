@@ -96,7 +96,7 @@ def pagina(titolo, descr, url, corpo, ld=None, img=None):
 <link rel="icon" href="/img/icona.png"><link rel="preload" href="/font/playfair-700.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style>{ld_html}</head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">KAO <b>PSICOLOGIA</b></a><nav><a href="/#ebook">Ebook</a><a href="{CANALE}" rel="noopener">YouTube</a></nav></div></header>
 {corpo}
-<footer><div class="wrap">© {datetime.date.today().year} KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="{CANALE}" rel="noopener">Canale YouTube</a></div></footer>
+<footer><div class="wrap">© {datetime.date.today().year} KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a> · <a href="{CANALE}" rel="noopener">Canale YouTube</a></div></footer>
 <script>{JS}</script></body></html>"""
 
 
@@ -195,12 +195,20 @@ scrivi('privacy/index.html', pagina('Privacy | KAO Psicologia', 'Informativa pri
 <p>Questo sito non usa cookie di profilazione né strumenti di statistica, e non raccoglie dati personali.</p>
 <p><b>Video:</b> le anteprime dei video sono immagini; il video YouTube si carica solo se lo avvii tu, dal dominio youtube-nocookie.com. Da quel momento vale l'informativa di Google/YouTube.</p>
 <p><b>Acquisti:</b> il pulsante di acquisto ti porta su Gumroad, che gestisce pagamento, fattura e invio dell'ebook secondo la sua informativa privacy. Noi riceviamo solo i dati necessari alla vendita.</p>
+<p><b>Provenienza della visita:</b> se arrivi da un nostro link sui social (es. Instagram, Facebook, TikTok), il sito ricorda solo per la durata della visita da quale social arrivi e lo passa al link di acquisto, per sapere quale canale funziona meglio. Non è un dato personale e non viene salvato.</p>
+<p><b>App KAO Social:</b> usiamo un'applicazione nostra (KAO Social) solo per pubblicare i nostri contenuti e rispondere ai commenti sui nostri profili Instagram, Facebook e TikTok. Non raccoglie, vende o condivide dati degli utenti; legge solo i commenti pubblici ai nostri post per poter rispondere.</p>
 <p><b>Font:</b> i caratteri sono caricati da questo sito, senza servizi esterni.</p>
 <p>Per qualsiasi domanda puoi scriverci dai commenti del <a href="{CANALE}" rel="noopener">canale YouTube</a>.</p></div></section>"""))
+scrivi('termini/index.html', pagina('Termini di utilizzo | KAO Psicologia', 'Termini di utilizzo del sito e dei profili social di KAO Psicologia.', '/termini/', f"""<section><div class="wrap narrow"><h1>Termini di utilizzo</h1>
+<p>KAO Psicologia pubblica contenuti di divulgazione psicologica su YouTube, Instagram, Facebook, TikTok e su questo sito. I contenuti hanno scopo informativo e non sostituiscono il parere di uno psicologo o di un medico.</p>
+<p><b>Ebook:</b> gli ebook si acquistano su Gumroad, che gestisce pagamento, fattura, consegna del file ed eventuali rimborsi secondo le proprie condizioni. L'ebook è per uso personale: non può essere rivenduto né ridistribuito.</p>
+<p><b>App KAO Social:</b> è lo strumento con cui pubblichiamo i nostri video e post sui nostri profili social e rispondiamo ai commenti. È usata solo dai gestori di KAO Psicologia sui propri account.</p>
+<p><b>Commenti:</b> ci riserviamo di nascondere o rimuovere commenti offensivi o spam sotto i nostri contenuti.</p>
+<p>Per domande puoi scriverci dai commenti del <a href="{CANALE}" rel="noopener">canale YouTube</a> o con un messaggio alla Pagina Facebook KAO Psicologia. Vedi anche l'<a href="/privacy/">informativa privacy</a>.</p></div></section>"""))
 
 scrivi('404.html', pagina('Pagina non trovata | KAO Psicologia', 'Pagina non trovata.', '/404.html', '<section><div class="wrap narrow center"><h1>Pagina non trovata</h1><p><a class="btn" href="/">Vai agli ebook</a></p></div></section>'))
 scrivi('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-       + ''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{OGGI}</lastmod></url>' for u in ['/'] + [url_ebook(x) for x in E] + [f'/argomenti/{k}/' for k in ARG] + ['/privacy/']) + '</urlset>\n')
+       + ''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{OGGI}</lastmod></url>' for u in ['/'] + [url_ebook(x) for x in E] + [f'/argomenti/{k}/' for k in ARG] + ['/privacy/', '/termini/']) + '</urlset>\n')
 scrivi('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 scrivi('CNAME', 'kaopsicologia.it\n')
 print('sito generato:', len(E), 'ebook')
