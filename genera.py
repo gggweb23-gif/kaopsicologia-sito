@@ -172,7 +172,7 @@ FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cer
           '<p id="nessuno" hidden>Nessun ebook su questo tema, per ora. Prova un\'altra parola o guarda tutti gli ebook.</p></div>')
 
 corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
-<div class="eyebrow">KAO Psicologia</div><h1>La psicologia di tutti i giorni, <i>spiegata semplice</i></h1>
+<div class="eyebrow">KAO Psicologia</div><h1>Scoprire chi siamo <i>e come migliorarci</i></h1>
 <p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
 <p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a></p></div></div>
 <section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2>{FILTRO}<div class="grid mt" id="lista">
@@ -189,7 +189,7 @@ for k, v in ARG.items():
 <section class="alt"><div class="wrap"><div class="grid">{''.join(scheda(x) for x in xs)}</div></div></section>"""
     scrivi(f'argomenti/{k}/index.html', pagina(f'{v[0]} – Ebook di psicologia | KAO Psicologia', v[1][:155], f'/argomenti/{k}/', c))
 ld = {"@context": "https://schema.org", "@type": "Organization", "name": "KAO Psicologia", "url": DOM, "sameAs": [CANALE]}
-scrivi('index.html', pagina('KAO Psicologia – Ebook di psicologia di tutti i giorni', "Gli ebook di KAO Psicologia: l'approfondimento di ogni video, scritto con lo sguardo di uno psicologo, con capitoli chiari e riflessioni guidate.", '/', corpo, ld))
+scrivi('index.html', pagina('KAO Psicologia – Scoprire chi siamo e come migliorarci', "Gli ebook di KAO Psicologia: l'approfondimento di ogni video, scritto con lo sguardo di uno psicologo, con capitoli chiari e riflessioni guidate.", '/', corpo, ld))
 
 scrivi('privacy/index.html', pagina('Privacy | KAO Psicologia', 'Informativa privacy del sito KAO Psicologia.', '/privacy/', f"""<section><div class="wrap narrow"><h1>Privacy</h1>
 <p>Questo sito non usa cookie di profilazione né strumenti di statistica, e non raccoglie dati personali.</p>
