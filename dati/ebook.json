@@ -1634,5 +1634,154 @@
   "link": "https://kaopsicologia.gumroad.com/l/fuoriposto",
   "argomento": "carattere",
   "checkout": "https://kaopsicologia.gumroad.com/l/fuoriposto?wanted=true"
+ },
+ {
+  "slug": "solitudine",
+  "nome": "sole_tra_gente",
+  "titolo": "La solitudine che nessuno vede",
+  "video_id": "0kjjbk3SGl8",
+  "video": "La psicologia delle persone che si sentono sole anche in mezzo alla gente",
+  "tipo": "CAMBIAMENTO",
+  "t": {
+   "tipo": "CAMBIAMENTO",
+   "etichetta": "Ebook",
+   "titolo1": "La solitudine",
+   "titolo2": "che nessuno vede",
+   "lead": "Sei in mezzo agli altri e ti senti dall'altra parte di un vetro? In 4 settimane di piccoli passi impari a capire perché succede, a toglierti la maschera senza fatica e a sentire di appartenere.",
+   "chips": [
+    "<b>8</b> capitoli",
+    "<b>8</b> esercizi pratici",
+    "<b>4</b> settimane di percorso"
+   ],
+   "cta": "Voglio l'ebook",
+   "riconosci_titolo": "Ti riconosci in almeno una di queste?",
+   "riconosci": [
+    "A tavola con dodici persone ridi alle battute, ma qualcosa di te resta fuori.",
+    "Hai amici, famiglia, colleghi, eppure ti senti solo proprio quando sei con loro.",
+    "Con gli altri mostri la versione «che funziona», e tornato a casa sei svuotato.",
+    "Ti chiedi «cosa c'è che non va in me?» dopo ogni serata."
+   ],
+   "riconosci_nota": "Non sei strano e non sei ingrato: la solitudine riguarda la <b>qualità del contatto</b>, non quante persone hai intorno. Questo ebook ti spiega cosa succede dentro di te e ti accompagna, passo dopo passo, a <b>sentirti visto e accolto</b>.",
+   "video_titolo": "Nel video lo spunto, nell'ebook il percorso",
+   "video": "La psicologia delle persone che si sentono sole anche in mezzo alla gente",
+   "video_nota": "Non ripete il video: ti dà gli strumenti per cambiare, con un esercizio pratico in ogni capitolo.",
+   "nel_video": [
+    "perché ci si sente soli anche in mezzo alla gente;",
+    "la differenza tra essere soli e sentirsi soli;",
+    "la fatica di mostrare sempre la versione «giusta» di sé."
+   ],
+   "nel_manuale_titolo": "Nell'ebook, in più",
+   "nel_manuale": [
+    "come leggere i segnali del corpo quando sei con gli altri;",
+    "come uscire dalle serate con più energia;",
+    "la tua soglia di connessione e le occasioni giuste per te;",
+    "come mostrare più di te, un gradino alla volta;",
+    "8 esercizi pratici da 10-20 minuti;",
+    "un piano di 4 settimane e un piano di 7 giorni."
+   ],
+   "ottieni": [
+    {
+     "ico": "🔍",
+     "h": "Capisci cosa ti manca",
+     "p": "Riconosci quando e perché ti senti solo, invece di dare la colpa a te stesso."
+    },
+    {
+     "ico": "🔋",
+     "h": "Serate meno faticose",
+     "p": "Strumenti semplici per calmarti, scegliere le occasioni giuste e riprenderti più in fretta."
+    },
+    {
+     "ico": "🤝",
+     "h": "Ti senti accolto",
+     "p": "Ti mostri un po' di più con le persone giuste e senti finalmente di appartenere."
+    }
+   ],
+   "dentro": "Ogni capitolo ti spiega il perché con la psicologia e con esempi di vita vera. Poi un esercizio pratico di 10-20 minuti ti fa fare un passo concreto.",
+   "capitoli": [
+    {
+     "t": "Capisci perché la solitudine non dipende da quante persone hai intorno",
+     "ex": "la mappa delle tue serate"
+    },
+    {
+     "t": "Impara a leggere i segnali del tuo corpo quando sei con gli altri",
+     "ex": "scansione in tre punti"
+    },
+    {
+     "t": "Riconosci la tua versione funzionale e quanto ti costa",
+     "ex": "la maschera che indossi e cosa ti chiede"
+    },
+    {
+     "t": "Esci dalle serate con più energia, calmando l'ipervigilanza sociale",
+     "ex": "il kit dei dieci minuti"
+    },
+    {
+     "t": "Scopri la tua soglia di connessione e scegli le occasioni giuste",
+     "ex": "il termometro delle occasioni"
+    },
+    {
+     "t": "Riconosci cosa ti fa sentire davvero visto e accolto",
+     "ex": "la lista delle tre persone"
+    },
+    {
+     "t": "Mostra un po' più di te, un gradino alla volta",
+     "ex": "la scala a cinque gradini"
+    },
+    {
+     "t": "Costruisci il tuo piano di 4 settimane e sai quando chiedere un aiuto in più",
+     "ex": "il piano settimanale e la lettera a te stesso"
+    }
+   ],
+   "percorso_intro": "Bastano circa 20 minuti al giorno. Ecco cosa aspettarti.",
+   "percorso": [
+    {
+     "q": "Giorni 1-7",
+     "p": "Un capitolo al giorno con il suo esercizio."
+    },
+    {
+     "q": "Giorni 8-14",
+     "p": "Il piano di 7 giorni in fondo all'ebook, un esercizio al giorno."
+    },
+    {
+     "q": "Dopo 2 settimane",
+     "p": "Rileggi i tuoi appunti: vedi cosa è già cambiato, le serate ti costano meno energia."
+    },
+    {
+     "q": "Dopo 30 giorni",
+     "p": "Ti mostri di più con le persone fidate e i momenti di solitudine sono meno frequenti."
+    }
+   ],
+   "per_te": [
+    "ti senti solo anche quando sei con gli altri, in famiglia, al lavoro o con gli amici;",
+    "sei stanco di indossare una maschera per stare in compagnia;",
+    "vuoi piccoli passi concreti, non consigli generici."
+   ],
+   "non_e": "Non è un corso per diventare l'anima della festa. È un ebook divulgativo di psicologia con esercizi pratici per sentirti più vicino agli altri: <b>non sostituisce il parere di uno psicologo</b>.",
+   "faq": [
+    {
+     "q": "In che formato lo ricevo?",
+     "a": "Un PDF che scarichi subito dopo il pagamento. Lo ricevi anche per email, così lo ritrovi quando vuoi."
+    },
+    {
+     "q": "Posso leggerlo sul telefono?",
+     "a": "Sì: è impaginato per essere comodo su telefono, tablet e computer."
+    },
+    {
+     "q": "E se la solitudine mi pesa davvero tanto?",
+     "a": "L'ultimo capitolo ti aiuta a riconoscere quando serve un aiuto in più e a capire come chiederlo a un professionista."
+    },
+    {
+     "q": "Posso avere un rimborso?",
+     "a": "Trattandosi di un prodotto digitale scaricabile subito, non sono previsti rimborsi dopo l'acquisto."
+    },
+    {
+     "q": "Chi c'è dietro?",
+     "a": "KAO Psicologia, il canale YouTube che racconta la psicologia di tutti i giorni in modo semplice. Questo ebook approfondisce il video «La psicologia delle persone che si sentono sole anche in mezzo alla gente»."
+    }
+   ],
+   "chiusura": "Smetti di sentirti solo tra la gente"
+  },
+  "desc": "<p>Sei a tavola con gli amici, in famiglia o al lavoro, ridi alle battute, eppure ti senti dall'altra parte di un vetro. Non sei strano e non sei ingrato: la solitudine non dipende da quante persone hai intorno, ma dalla qualità del contatto.</p><p>Questo ebook ti spiega <strong>cosa succede dentro di te</strong> quando sei con gli altri e ti accompagna, in 4 settimane di piccoli passi concreti, a <strong>mostrare più di te senza la fatica della maschera</strong> e a sentire di appartenere.</p><p><strong>COSA TROVI DENTRO</strong></p><ul>\n<li>8 capitoli che approfondiscono gli argomenti del video, spiegati con la psicologia e con esempi di vita di tutti i giorni</li>\n<li>8 esercizi pratici da 10-20 minuti</li>\n<li>Come leggere i segnali del corpo, uscire dalle serate con più energia e scegliere le occasioni giuste</li>\n<li>Un piano di 4 settimane e un piano di 7 giorni, un esercizio al giorno</li>\n<li>Cosa aspettarti e quando: dopo 3 giorni, 7 giorni e 30 giorni</li>\n<li>47 pagine illustrate, da leggere anche sul telefono</li>\n</ul><p><strong>PER CHI È</strong></p><ul>\n<li>Per chi si sente solo anche quando è in mezzo agli altri</li>\n<li>Per chi è stanco di mostrare sempre la versione «che funziona» di sé</li>\n</ul><p><strong>COSA OTTIENI</strong></p><p>Capisci cosa ti manca quando ti senti solo, vivi le serate con meno fatica e ti mostri di più con le persone giuste, fino a sentirti visto e accolto.</p><p><strong>FORMATO</strong></p><p>Ebook PDF, scaricabile subito dopo l'acquisto.</p><p><em>È l'approfondimento del video di KAO Psicologia «La psicologia delle persone che si sentono sole anche in mezzo alla gente». Ha scopo divulgativo e non sostituisce il parere di uno psicologo.</em></p>",
+  "link": "https://kaopsicologia.gumroad.com/l/solitudine",
+  "argomento": "carattere"
  }
 ]
