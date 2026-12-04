@@ -4,6 +4,14 @@ Legge strategia/promo_video.json del repository ambience (pubblico): l'ultima ri
 import json, urllib.request
 righe = json.load(urllib.request.urlopen('https://raw.githubusercontent.com/gggweb23-gif/ambience/main/strategia/promo_video.json', timeout=60))
 link = [r['link'] for r in righe if r.get('link')][-1].split('?')[0]
+# 4 dic: se l'ultimo post/Reel uscito sui social porta un ebook preciso, /oggi segue quello (stesso tema del post appena visto)
+try:
+    coda = json.load(urllib.request.urlopen('https://raw.githubusercontent.com/gggweb23-gif/ambience/main/social/coda_kao.json', timeout=60))
+    usciti = [x for x in coda if x.get('ig') and x.get('ebook') and x.get('tipo') in ('reel', 'immagine', 'carosello')]
+    if usciti:
+        link = max(usciti, key=lambda x: x.get('dopo', ''))['ebook'].split('?')[0]
+except Exception as e:
+    print('coda social non letta', e)
 pag = f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L'ebook di oggi · KAO Psicologia</title><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0;url={link}?utm_source=instagram&utm_medium=dm&utm_campaign=kao">
