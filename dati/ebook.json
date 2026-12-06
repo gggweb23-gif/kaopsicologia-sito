@@ -1930,5 +1930,434 @@
   "desc": "<p>Ti dicono che sei una persona splendida, affidabile, «da sposare»… eppure alla fine non scelgono te. Non ti manca niente: spesso stai cercando di <strong>essere approvato</strong> invece di <strong>essere presente</strong>, e chi ti guarda lo sente.</p><p>Questo ebook ti spiega <strong>la differenza tra essere apprezzabile e accendere un desiderio</strong> e ti accompagna, con piccoli passi concreti, verso una presenza più libera e riconoscibile, che attrae in modo naturale le persone giuste per te.</p><p><strong>COSA TROVI DENTRO</strong></p><ul>\n<li>8 capitoli che approfondiscono gli argomenti del video, spiegati con la psicologia e con esempi di vita di tutti i giorni</li>\n<li>8 esercizi pratici da 10-20 minuti</li>\n<li>Come uscire dalla recita, scegliere invece di aspettare di essere scelto e vivere il rifiuto senza perdere te stesso</li>\n<li>Un piano di 7 giorni, un esercizio al giorno</li>\n<li>Cosa aspettarti e quando: dopo 2 settimane e dopo 30 giorni</li>\n<li>46 pagine illustrate, da leggere anche sul telefono</li>\n</ul><p><strong>PER CHI È</strong></p><ul>\n<li>Per chi si sente «il bravo ragazzo» o «la brava ragazza» che nessuno sceglie</li>\n<li>Per chi si adatta sempre agli altri e ha perso di vista cosa vuole</li>\n</ul><p><strong>COSA OTTIENI</strong></p><p>Più presenza e meno ansia per l'impressione che dai, la libertà di scegliere e rapporti in cui sei voluto per come sei davvero.</p><p><strong>FORMATO</strong></p><p>Ebook PDF, scaricabile subito dopo l'acquisto.</p><p><em>È l'approfondimento del video di KAO Psicologia «La psicologia della seduzione: sii così desiderabile da essere voluto». Ha scopo divulgativo e non sostituisce il parere di uno psicologo.</em></p>",
   "link": "https://kaopsicologia.gumroad.com/l/seduzione",
   "argomento": "coppia"
+ },
+ {
+  "slug": "parole-che-feriscono",
+  "nome": "social_parole_feriscono",
+  "titolo": "Parole che non fanno più male",
+  "video_id": "",
+  "video": "Le parole che feriscono",
+  "tipo": "CAMBIAMENTO",
+  "t": {
+   "etichetta": "Ebook pratico",
+   "titolo1": "Parole che non fanno",
+   "titolo2": "più male",
+   "lead": "Una frase detta anni fa, o ieri a cena, ti torna in testa e ti stringe lo stomaco. In questo ebook capisci <b>perché ti colpisce così tanto</b> e impari, passo dopo passo, a non lasciarle più il comando: primi risultati in 2 settimane.",
+   "chips": [
+    "8 capitoli",
+    "8 esercizi guidati",
+    "Piano di 7 giorni",
+    "Primi risultati in 2 settimane"
+   ],
+   "cta": "Voglio l'ebook",
+   "riconosci_titolo": "Ti riconosci?",
+   "riconosci": [
+    "Ripensi per giorni a una frase che ti hanno detto",
+    "Ti dicono «stavo scherzando» e tu ti senti sbagliato a starci male",
+    "Al momento non rispondi, poi trovi la risposta perfetta la sera, a letto",
+    "A volte sei tu a dire la parola di troppo, e poi ti penti"
+   ],
+   "riconosci_nota": "Non sei troppo sensibile: certe frasi toccano vecchie ferite. E si può imparare a dar loro il giusto peso.",
+   "video_titolo": "Nel contenuto il perché, nell'ebook il come",
+   "video": "Le parole che feriscono",
+   "video_nota": "Lì hai capito perché certe frasi restano dentro. Qui trovi il metodo per smettere di subirle.",
+   "nel_video": [
+    "Perché alcune parole lasciano il segno",
+    "Che non è colpa tua se ti colpiscono"
+   ],
+   "nel_manuale": [
+    "Cosa fare nei dieci secondi dopo la frase",
+    "Tre frasi pronte per rispondere con fermezza",
+    "Come costruire una voce interna gentile"
+   ],
+   "ottieni": [
+    {
+     "ico": "🛑",
+     "h": "Ti fermi prima di reagire",
+     "p": "Nei dieci secondi dopo la frase sai cosa fare, invece di esplodere o chiuderti."
+    },
+    {
+     "ico": "🗣️",
+     "h": "Rispondi con calma",
+     "p": "Frasi pronte per dire il tuo limite, senza trasformarlo in una guerra."
+    },
+    {
+     "ico": "💛",
+     "h": "Ti parli meglio",
+     "p": "Una voce interna più gentile, anche quando fuori qualcuno usa parole sbagliate."
+    }
+   ],
+   "dentro": "8 capitoli brevi, ognuno con un esercizio pratico, più il piano di 7 giorni.",
+   "capitoli": [
+    {
+     "t": "Capisci perché una frase ti resta dentro per giorni",
+     "ex": "Il quaderno delle frasi"
+    },
+    {
+     "t": "Riconosci le parole che feriscono, anche quando sembrano scherzi",
+     "ex": "La mappa delle ferite"
+    },
+    {
+     "t": "Scopri a quale vecchia storia sta toccando quella frase",
+     "ex": "La domanda del ricordo"
+    },
+    {
+     "t": "Impara a fermarti nei dieci secondi dopo la frase",
+     "ex": "Il termometro da 0 a 10"
+    },
+    {
+     "t": "Separa quello che è vero da quello che è solo detto",
+     "ex": "Le due colonne"
+    },
+    {
+     "t": "Rispondi con fermezza, senza trasformarlo in una guerra",
+     "ex": "Tre frasi pronte"
+    },
+    {
+     "t": "Accorgiti delle parole che usi tu e impara a riparare",
+     "ex": "La riscrittura"
+    },
+    {
+     "t": "Costruisci una voce interna gentile e un ambiente che ti protegge",
+     "ex": "Il piano di quattro settimane"
+    }
+   ],
+   "percorso_intro": "Un capitolo al giorno, poi il piano: tempi chiari, così sai cosa aspettarti.",
+   "percorso": [
+    {
+     "q": "Giorni 1-7",
+     "p": "Leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio."
+    },
+    {
+     "q": "Giorni 8-14",
+     "p": "Segui il Piano di 7 giorni in fondo al libro: un esercizio al giorno, 10-20 minuti."
+    },
+    {
+     "q": "Dopo 2 settimane",
+     "p": "Quella frase torna meno spesso e quando torna fa meno male: rileggi gli appunti e guarda cosa è già cambiato."
+    },
+    {
+     "q": "Dopo 30 giorni",
+     "p": "Rifai l'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande."
+    }
+   ],
+   "per_te": [
+    "ti porti dentro frasi dure di genitori, partner, colleghi o amici",
+    "vuoi rispondere con calma invece di subire o esplodere",
+    "cerchi esercizi pratici, non solo teoria"
+   ],
+   "non_e": "Non è un manuale per cambiare gli altri o vincere le discussioni. È un percorso per dare il giusto peso alle parole e proteggere te stesso.",
+   "faq": [
+    {
+     "q": "Come ricevo l'ebook?",
+     "a": "Subito dopo il pagamento ricevi il PDF via email e puoi scaricarlo anche dalla pagina di conferma. Lo leggi su telefono, tablet o computer."
+    },
+    {
+     "q": "È un abbonamento?",
+     "a": "No. Paghi una volta sola e l'ebook resta tuo."
+    },
+    {
+     "q": "E se la frase viene da un genitore o dal partner?",
+     "a": "Il metodo vale per chiunque: i capitoli 5 e 6 ti aiutano a separare il vero dal detto e a mettere un limite anche con le persone vicine."
+    },
+    {
+     "q": "Sostituisce uno psicologo?",
+     "a": "No. È un percorso pratico di crescita personale. Se stai vivendo una sofferenza forte o che dura da tempo, parlane con un professionista."
+    }
+   ],
+   "chiusura": "Tra 2 settimane quella frase può smettere di comandare la tua giornata.",
+   "tipo": "CAMBIAMENTO"
+  },
+  "desc": "",
+  "link": "https://kaopsicologia.gumroad.com/l/parole-che-non-fanno-piu-male",
+  "argomento": "carattere",
+  "checkout": "https://kaopsicologia.gumroad.com/l/parole-che-non-fanno-piu-male?wanted=true",
+  "sociale": true
+ },
+ {
+  "slug": "chi-ti-usa-e-sparisce",
+  "nome": "social_usa_sparisce",
+  "titolo": "Chi ti usa e poi sparisce",
+  "video_id": "",
+  "video": "Chi ti usa e poi sparisce",
+  "tipo": "CAMBIAMENTO",
+  "t": {
+   "etichetta": "Ebook pratico",
+   "titolo1": "Chi ti usa",
+   "titolo2": "e poi sparisce",
+   "lead": "Dai tempo, attenzione e affetto a qualcuno che si fa vivo solo quando gli serve. Poi sparisce, e tu ti chiedi cosa hai sbagliato. In questo ebook impari a <b>leggere i segnali, mettere limiti e scegliere legami veri</b>: primi risultati in 2 settimane.",
+   "chips": [
+    "8 capitoli",
+    "8 esercizi guidati",
+    "Piano di 7 giorni",
+    "Primi risultati in 2 settimane"
+   ],
+   "cta": "Voglio l'ebook",
+   "riconosci_titolo": "Ti riconosci?",
+   "riconosci": [
+    "Ti cercano solo quando hanno bisogno di qualcosa",
+    "Ci sei sempre, ma quando serve a te spariscono",
+    "Dopo il silenzio ritornano come se niente fosse, e tu ci ricaschi",
+    "Ti senti in colpa anche solo a pensare di dire basta"
+   ],
+   "riconosci_nota": "Non sei ingenuo: sei una persona generosa. Ma la generosità ha bisogno di confini.",
+   "video_titolo": "Nel contenuto il perché, nell'ebook il come",
+   "video": "Chi ti usa e poi sparisce",
+   "video_nota": "Lì hai riconosciuto lo schema. Qui trovi come uscirne, un passo alla volta.",
+   "nel_video": [
+    "Come funziona chi prende e sparisce",
+    "Perché fa così male"
+   ],
+   "nel_manuale": [
+    "Il diario dei segnali per accorgertene prima",
+    "La regola delle 24 ore quando ritorna",
+    "Come mettere confini senza scenate"
+   ],
+   "ottieni": [
+    {
+     "ico": "🔎",
+     "h": "Vedi i segnali prima",
+     "p": "Riconosci chi prende e sparisce prima di investire troppo."
+    },
+    {
+     "ico": "🧱",
+     "h": "Metti confini chiari",
+     "p": "Dici i tuoi limiti con calma, senza rancore e senza sensi di colpa."
+    },
+    {
+     "ico": "🤝",
+     "h": "Scegli legami veri",
+     "p": "Costruisci rapporti fatti di presenza reale, non di attese."
+    }
+   ],
+   "dentro": "8 capitoli brevi, ognuno con un esercizio pratico, più il piano di 7 giorni.",
+   "capitoli": [
+    {
+     "t": "Dai un nome a ciò che vivi: da dove sei oggi",
+     "ex": "La fotografia di oggi"
+    },
+    {
+     "t": "Capisci perché lo fanno senza dover giustificare nessuno",
+     "ex": "Due colonne: cosa ha spinto l'altro, cosa resta vero per me"
+    },
+    {
+     "t": "Riconosci i segnali prima di investire troppo",
+     "ex": "Il diario dei segnali"
+    },
+    {
+     "t": "Scopri cosa ti tiene agganciato quando l'altro si ritira",
+     "ex": "La mappa del gancio"
+    },
+    {
+     "t": "Esci dal senso di colpa e torna a darti valore",
+     "ex": "La lettera a te stesso"
+    },
+    {
+     "t": "Metti confini chiari, senza rancore e senza scenate",
+     "ex": "Le tue frasi di confine"
+    },
+    {
+     "t": "Gestisci il ritorno improvviso e decidi tu cosa farne",
+     "ex": "La regola delle 24 ore"
+    },
+    {
+     "t": "Costruisci legami di presenza e sai quando chiedere aiuto",
+     "ex": "Il piano delle relazioni"
+    }
+   ],
+   "percorso_intro": "Un capitolo al giorno, poi il piano: tempi chiari, così sai cosa aspettarti.",
+   "percorso": [
+    {
+     "q": "Giorni 1-7",
+     "p": "Leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio."
+    },
+    {
+     "q": "Giorni 8-14",
+     "p": "Segui il Piano di 7 giorni in fondo al libro: un esercizio al giorno, 10-20 minuti."
+    },
+    {
+     "q": "Dopo 2 settimane",
+     "p": "Smetti di aspettare un messaggio e riconosci subito lo schema: rileggi gli appunti e guarda cosa è già cambiato."
+    },
+    {
+     "q": "Dopo 30 giorni",
+     "p": "Rifai l'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande."
+    }
+   ],
+   "per_te": [
+    "dai molto e ricevi poco, in amicizia, in amore o al lavoro",
+    "vuoi smettere di ricascarci ogni volta che ritornano",
+    "cerchi esercizi pratici, non solo teoria"
+   ],
+   "non_e": "Non è un manuale per vendicarti o per cambiare l'altro. È un percorso per proteggere il tuo tempo e il tuo valore.",
+   "faq": [
+    {
+     "q": "Come ricevo l'ebook?",
+     "a": "Subito dopo il pagamento ricevi il PDF via email e puoi scaricarlo anche dalla pagina di conferma. Lo leggi su telefono, tablet o computer."
+    },
+    {
+     "q": "È un abbonamento?",
+     "a": "No. Paghi una volta sola e l'ebook resta tuo."
+    },
+    {
+     "q": "Vale anche per amicizie e lavoro, non solo per l'amore?",
+     "a": "Sì: lo schema è lo stesso, e gli esercizi funzionano con partner, amici, parenti e colleghi."
+    },
+    {
+     "q": "Sostituisce uno psicologo?",
+     "a": "No. È un percorso pratico di crescita personale. Se stai vivendo una sofferenza forte o che dura da tempo, parlane con un professionista."
+    }
+   ],
+   "chiusura": "Tra 2 settimane puoi smettere di aspettare chi sparisce.",
+   "tipo": "CAMBIAMENTO"
+  },
+  "desc": "",
+  "link": "https://kaopsicologia.gumroad.com/l/chi-ti-usa-e-poi-sparisce",
+  "argomento": "coppia",
+  "checkout": "https://kaopsicologia.gumroad.com/l/chi-ti-usa-e-poi-sparisce?wanted=true",
+  "sociale": true
+ },
+ {
+  "slug": "figli-che-si-confidano",
+  "nome": "social_figli_segreti",
+  "titolo": "Figli che si confidano con te",
+  "video_id": "",
+  "video": "I piccoli segreti dei figli",
+  "tipo": "CAMBIAMENTO",
+  "t": {
+   "etichetta": "Ebook pratico",
+   "titolo1": "Figli che si confidano",
+   "titolo2": "con te",
+   "lead": "Quando tuo figlio ti confida qualcosa ti scappa una domanda di troppo, una predica o un silenzio teso. E lui racconta sempre meno. In questo ebook impari <b>un modo di rispondere che lo fa sentire al sicuro</b>: primi risultati in 2 settimane.",
+   "chips": [
+    "8 capitoli",
+    "8 esercizi guidati",
+    "Piano di 7 giorni",
+    "Primi risultati in 2 settimane"
+   ],
+   "cta": "Voglio l'ebook",
+   "riconosci_titolo": "Ti riconosci?",
+   "riconosci": [
+    "Tuo figlio ti racconta sempre meno",
+    "Quando parla, ti scappa subito la predica o la domanda di troppo",
+    "Scopri le cose dagli altri, non da lui",
+    "Hai paura che le cose importanti le dica a uno schermo o a un amico"
+   ],
+   "riconosci_nota": "Non sei un cattivo genitore: reagisci per amore e per paura. Basta cambiare il modo di rispondere.",
+   "video_titolo": "Nel contenuto il perché, nell'ebook il come",
+   "video": "I piccoli segreti dei figli",
+   "video_nota": "Lì hai capito che i piccoli segreti sono un banco di prova. Qui trovi come superarlo, ogni giorno.",
+   "nel_video": [
+    "Perché i figli smettono di raccontare",
+    "Che i piccoli segreti sono una prova di fiducia"
+   ],
+   "nel_manuale": [
+    "La pausa dei tre respiri prima di rispondere",
+    "La regola dei tre «dimmi di più»",
+    "Come riparare quando hai reagito male"
+   ],
+   "ottieni": [
+    {
+     "ico": "🫶",
+     "h": "Ti racconta di più",
+     "p": "Risposte che lo fanno sentire al sicuro, così torna a parlarti."
+    },
+    {
+     "ico": "🌬️",
+     "h": "Resti calmo",
+     "p": "Ti fermi prima della predica e ascolti per capire."
+    },
+    {
+     "ico": "🚪",
+     "h": "La porta resta aperta",
+     "p": "Sai riconoscere i segreti che chiedono aiuto, e lui sa che può venire da te."
+    }
+   ],
+   "dentro": "8 capitoli brevi, ognuno con un esercizio pratico, più il piano di 7 giorni.",
+   "capitoli": [
+    {
+     "t": "Capisci perché i segreti piccoli sono il tuo banco di prova",
+     "ex": "La mappa delle ultime tre confidenze"
+    },
+    {
+     "t": "Riconosci la tua reazione automatica prima che parli al posto tuo",
+     "ex": "Diario di 7 giorni: il tuo copione allo scoperto"
+    },
+    {
+     "t": "Impara la pausa dei tre respiri e resta presente",
+     "ex": "La pausa dei tre respiri"
+    },
+    {
+     "t": "Ascolta per capire prima di sistemare qualsiasi cosa",
+     "ex": "La regola dei tre «dimmi di più»"
+    },
+    {
+     "t": "Ringrazia la sincerità prima di parlare di regole",
+     "ex": "Il grazie prima della regola"
+    },
+    {
+     "t": "Ripara quando hai reagito male e ricostruisci la fiducia",
+     "ex": "Una riparazione pronta"
+    },
+    {
+     "t": "Crea momenti e rituali in cui le parole vengono da sole",
+     "ex": "Due rituali settimanali"
+    },
+    {
+     "t": "Distingui i segreti che chiedono aiuto e tieni la porta aperta",
+     "ex": "Il tuo piano per i momenti difficili"
+    }
+   ],
+   "percorso_intro": "Un capitolo al giorno, poi il piano: tempi chiari, così sai cosa aspettarti.",
+   "percorso": [
+    {
+     "q": "Giorni 1-7",
+     "p": "Leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio."
+    },
+    {
+     "q": "Giorni 8-14",
+     "p": "Segui il Piano di 7 giorni in fondo al libro: un esercizio al giorno, 10-20 minuti."
+    },
+    {
+     "q": "Dopo 2 settimane",
+     "p": "Tuo figlio torna a raccontarti le piccole cose: rileggi gli appunti e guarda cosa è già cambiato."
+    },
+    {
+     "q": "Dopo 30 giorni",
+     "p": "Rifai l'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande."
+    }
+   ],
+   "per_te": [
+    "hai figli dai 6 anni all'adolescenza",
+    "vuoi che le cose importanti le racconti a te",
+    "cerchi esercizi pratici da fare in famiglia, non solo teoria"
+   ],
+   "non_e": "Non è un manuale di regole o punizioni. È un percorso per diventare la persona a cui tuo figlio sceglie di raccontare.",
+   "faq": [
+    {
+     "q": "Come ricevo l'ebook?",
+     "a": "Subito dopo il pagamento ricevi il PDF via email e puoi scaricarlo anche dalla pagina di conferma. Lo leggi su telefono, tablet o computer."
+    },
+    {
+     "q": "È un abbonamento?",
+     "a": "No. Paghi una volta sola e l'ebook resta tuo."
+    },
+    {
+     "q": "Funziona anche con un adolescente?",
+     "a": "Sì: gli esercizi si adattano all'età, e i capitoli 6 e 7 sono pensati proprio per ricostruire la fiducia quando parla poco."
+    },
+    {
+     "q": "Sostituisce uno psicologo?",
+     "a": "No. È un percorso pratico di crescita personale. Se stai vivendo una sofferenza forte o che dura da tempo, parlane con un professionista."
+    }
+   ],
+   "chiusura": "Tra 2 settimane tuo figlio può tornare a raccontarti le cose.",
+   "tipo": "CAMBIAMENTO"
+  },
+  "desc": "",
+  "link": "https://kaopsicologia.gumroad.com/l/figli-che-si-confidano-con-te",
+  "argomento": "famiglia",
+  "checkout": "https://kaopsicologia.gumroad.com/l/figli-che-si-confidano-con-te?wanted=true",
+  "sociale": true
  }
 ]

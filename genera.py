@@ -10,6 +10,7 @@ R = os.path.dirname(os.path.abspath(__file__))
 DOM = 'https://kaopsicologia.it'
 CANALE = 'https://www.youtube.com/@KAOPSICOLOGIA'
 E = json.load(open(os.path.join(R, 'dati', 'ebook.json')))
+BUNDLE = json.load(open(os.path.join(R, 'dati', 'bundle.json'))) if os.path.exists(os.path.join(R, 'dati', 'bundle.json')) else []   # 6 dic (Giorgio): i pacchetti si devono vedere
 for _x in E:
     _x['checkout'] = _x['link'] + '?wanted=true'   # 2 dic (Giorgio): dal sito si va DIRETTI al carrello, senza ripassare dalla landing
 CAN = json.load(open(os.path.join(R, 'dati', 'canale.json')))   # iscritti reali del canale, arrotondati per difetto (riprova sociale onesta)
@@ -74,7 +75,8 @@ summary{font-weight:600;cursor:pointer}details p{margin:.6em 0 0;color:var(--sof
 .final{background:linear-gradient(135deg,#2a1830,#5b1745);color:#fff;text-align:center}.final .lead{color:#f1dbe8}
 footer{padding:36px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}footer a{color:var(--soft)}
 .crumb{font-size:14px;color:var(--soft);padding-top:22px}.crumb a{color:var(--soft)}
-@media(max-width:820px){.hero,.two{grid-template-columns:1fr}.hero .cover{max-width:250px;margin:0 auto;order:-1}nav a{margin-left:14px}section{padding:40px 0}}"""
+.pacc{grid-template-columns:repeat(2,1fr)!important}.pacc .item img{aspect-ratio:16/9!important;height:auto!important;width:100%!important;object-fit:cover!important}
+@media(max-width:820px){.pacc{grid-template-columns:1fr!important}.hero,.two{grid-template-columns:1fr}.hero .cover{max-width:250px;margin:0 auto;order:-1}nav a{margin-left:14px}section{padding:40px 0}}"""
 
 JS = """var F='',Q='';function fl(){var n=0;document.querySelectorAll('#lista .item').forEach(function(i){var ok=(!F||i.dataset.arg==F)&&(!Q||Q.split(' ').every(function(w){return i.dataset.cerca.indexOf(w)>-1}));i.hidden=!ok;if(ok)n++});var z=document.getElementById('nessuno');if(z)z.hidden=n>0}
 var c=document.getElementById('cerca');if(c)c.addEventListener('input',function(){Q=c.value.toLowerCase().trim();fl()});
@@ -94,7 +96,7 @@ def pagina(titolo, descr, url, corpo, ld=None, img=None):
 <title>{e(titolo)}</title><meta name="description" content="{e(descr)}"><link rel="canonical" href="{DOM}{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(titolo)}"><meta property="og:description" content="{e(descr)}"><meta property="og:url" content="{DOM}{url}">{og}
 <link rel="icon" href="/img/icona.png"><link rel="preload" href="/font/playfair-700.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style>{ld_html}</head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/">KAO <b>PSICOLOGIA</b></a><nav><a href="/#ebook">Ebook</a><a href="{CANALE}" rel="noopener">YouTube</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">KAO <b>PSICOLOGIA</b></a><nav><a href="/#ebook">Ebook</a>{'<a href="/#pacchetti">Pacchetti</a>' if BUNDLE else ''}<a href="{CANALE}" rel="noopener">YouTube</a></nav></div></header>
 {corpo}
 <footer><div class="wrap">© {datetime.date.today().year} KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a> · <a href="{CANALE}" rel="noopener">Canale YouTube</a></div></footer>
 <script>{JS}</script></body></html>"""
@@ -124,28 +126,34 @@ for x in E:
           "description": descr, "url": DOM + url,
           "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": x['checkout']}}
     altri = [y for y in E if y is not x][:3]
+    # 6 dic: gli ebook nati dai social non hanno un video YouTube (due binari separati)
+    sez_video = (f"""<section><div class="wrap narrow"><h2>Guarda il video: <i>{e(x['video'])}</i></h2><p class="lead">{t['video_nota']}</p>{video}
+<div class="mt">{FASCIA}</div></div></section>""" if x.get('video_id') else
+                 f"""<section><div class="wrap narrow"><h2>Nasce dal contenuto più amato di KAO Psicologia: <i>{e(x['video'])}</i></h2><p class="lead">{t['video_nota']}</p></div></section>""")
+    pacc = [b for b in BUNDLE if x['slug'] in b['ebook']]
+    sez_pacc = ''.join(f'<section class="alt"><div class="wrap narrow center"><h2>Oppure prendi i {b["n"]} ebook insieme</h2><p class="lead">{e(b["testo"])}</p>'
+                       f'<p class="lead"><s>{b["pieno"]}</s> <b>{b["prezzo"]}</b></p><a class="btn" href="{b["link"]}" rel="noopener">Vedi il pacchetto da {b["n"]} ebook →</a></div></section>' for b in pacc)
     corpo = f"""<div class="wrap crumb"><a href="/">KAO Psicologia</a> › <a href="/#ebook">Ebook</a> › <a href="/argomenti/{x['argomento']}/">{e(ARG_NOMI[x['argomento']])}</a> › {e(tit)}</div>
 <div class="wrap hero"><div>
   <div class="eyebrow">Ebook · KAO Psicologia</div>
   <h1>{e(t['titolo1'])} <i>{e(t['titolo2'])}</i></h1>
   <p class="lead">{t['lead']}</p>
   <div class="price">9,99 €<small>Ebook PDF · download immediato</small></div>
-  <a class="btn" href="{x['checkout']}" rel="noopener">{e(t['cta'])} →</a>
+  <a class="btn" href="{x['checkout']}" rel="noopener">Compra adesso →</a>
 </div><div class="cover"><img src="/img/{x['slug']}.webp" alt="Copertina dell'ebook {e(tit)}" width="600" height="849"></div></div>
 <section class="alt"><div class="wrap narrow"><h2>{e(t['riconosci_titolo'])}</h2><ul class="check">{li(t['riconosci'])}</ul><p class="mt">{t['riconosci_nota']}</p></div></section>
-<section><div class="wrap narrow"><h2>Guarda il video: <i>{e(x['video'])}</i></h2><p class="lead">{t['video_nota']}</p>{video}
-<div class="mt">{FASCIA}</div></div></section>
+{sez_video}
 <section class="alt"><div class="wrap"><div class="two">
-  <div class="card"><h3>Nel video</h3><ul class="check">{li(t['nel_video'])}</ul></div>
+  <div class="card"><h3>{'Nel video' if x.get('video_id') else 'Nel contenuto'}</h3><ul class="check">{li(t['nel_video'])}</ul></div>
   <div class="card" style="border-color:var(--acc)"><h3>{e(t.get('nel_manuale_titolo', "Nell'ebook, in più"))}</h3><ul class="check">{li(t['nel_manuale'])}</ul></div>
 </div></div></section>
 <section><div class="wrap narrow"><h2>Dentro l'ebook</h2><p class="lead">{t['dentro']}</p>
 <ol class="chap">{''.join(f'<li><b>{e(c["t"])}</b><span>{box}: {e(c["ex"])}</span></li>' for c in t['capitoli'])}</ol>
-<p class="center mt"><a class="btn" href="{x['checkout']}" rel="noopener">{e(t['cta'])} →</a></p></div></section>
+<p class="center mt"><a class="btn" href="{x['checkout']}" rel="noopener">Compra adesso →</a></p></div></section>
 <section class="alt"><div class="wrap two"><div class="card"><h3>È per te se…</h3><ul class="check">{li(t['per_te'])}</ul></div>
 <div class="card"><h3>Cosa non è</h3><p>{t['non_e']}</p></div></div></section>
-<section><div class="wrap narrow"><h2 class="center">Domande frequenti</h2>{''.join(f'<details><summary>{e(f["q"])}</summary><p>{f["a"]}</p></details>' for f in t['faq'])}</div></section>
-<section class="final"><div class="wrap narrow"><h2>{e(t['chiusura'])}</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="{x['checkout']}" rel="noopener">{e(t['cta'])} →</a></div></section>
+{sez_pacc}<section><div class="wrap narrow"><h2 class="center">Domande frequenti</h2>{''.join(f'<details><summary>{e(f["q"])}</summary><p>{f["a"]}</p></details>' for f in t['faq'])}</div></section>
+<section class="final"><div class="wrap narrow"><h2>{e(t['chiusura'])}</h2><p class="lead">Ebook PDF da leggere anche sul telefono · 9,99 €</p><a class="btn" href="{x['checkout']}" rel="noopener">Compra adesso →</a></div></section>
 <section><div class="wrap"><h2 class="center">Altri ebook di KAO Psicologia</h2><div class="grid mt">{''.join(f'<a class="item" href="{url_ebook(y)}"><img src="/img/{y["slug"]}.webp" alt="" loading="lazy"><div><h3>{e(y["t"]["titolo1"])} {e(y["t"]["titolo2"])}</h3><div class="cta"><span class="prezzo">9,99 €</span><span class="btn mini">Scopri l\'ebook →</span></div></div></a>' for y in altri)}</div></div></section>"""
     scrivi(f"ebook/{x['slug']}/index.html", pagina(f"{tit} – Ebook | KAO Psicologia", descr, url, corpo, ld, f"/img/{x['slug']}.webp"))
 
@@ -167,6 +175,11 @@ def scheda(x):
             f'<div class="cta"><span class="prezzo">9,99 €</span><span class="btn mini">Scopri l\'ebook →</span></div></div></a>')
 
 
+PACCHETTI = (f'<section id="pacchetti"><div class="wrap"><h2 class="center">Risparmia con i pacchetti</h2><p class="center lead">Più ebook insieme, a un prezzo più basso.</p><div class="grid mt pacc">'
+             + ''.join(f'<a class="item" href="{b["link"]}" rel="noopener"><img src="/img/{b["slug"]}.webp" alt="I {b["n"]} ebook del pacchetto {e(b["titolo"])}" loading="lazy"><div><span class="tag">Pacchetto da {b["n"]} ebook</span><h3>{e(b["titolo"])}</h3><p>{e(b["testo"])}</p>'
+                       f'<div class="cta"><span class="prezzo"><s style="font-size:18px;color:var(--soft);font-weight:600">{b["pieno"]}</s> {b["prezzo"]}</span><span class="btn mini">Vedi il pacchetto →</span></div></div></a>' for b in BUNDLE)
+             + '</div></div></section>') if BUNDLE else ''
+
 FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cerca un tema: ansia, coppia, genitori, casa…" aria-label="Cerca un ebook">'
           f'<div class="chips"><button class="chip on" data-f="">Tutti</button>' + ''.join(f'<button class="chip" data-f="{k}">{e(v[0])}</button>' for k, v in ARG.items()) + '</div>'
           '<p id="nessuno" hidden>Nessun ebook su questo tema, per ora. Prova un\'altra parola o guarda tutti gli ebook.</p></div>')
@@ -174,7 +187,8 @@ FILTRO = (f'<div class="filtri"><input id="cerca" type="search" placeholder="Cer
 corpo = f"""<div class="wrap hero" style="grid-template-columns:1fr"><div class="narrow" style="margin:0 auto;text-align:center">
 <div class="eyebrow">KAO Psicologia</div><h1>Psicologia dell'amore, <i>relazioni e autostima</i></h1>
 <p class="lead">Ogni video del canale ha il suo ebook: l'approfondimento scritto con lo sguardo di uno psicologo, con capitoli chiari, riflessioni o esercizi guidati e un piano con i tempi.</p>
-<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a></p></div></div>
+<p class="mt bottoni"><a class="btn" href="#ebook">Scopri gli ebook</a>{' <a class="btn" href="#pacchetti" style="background:#fff;color:var(--acc);border:2px solid var(--acc)">Risparmia con i pacchetti</a>' if BUNDLE else ''}</p></div></div>
+{PACCHETTI}
 <section class="alt" id="ebook"><div class="wrap"><h2 class="center">Gli ebook</h2>{FILTRO}<div class="grid mt" id="lista">
 {''.join(scheda(x) for x in E)}
 </div>
