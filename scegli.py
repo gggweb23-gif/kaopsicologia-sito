@@ -70,7 +70,7 @@ Usiamo i cookie di Meta solo per misurare l'efficacia delle nostre pubblicità. 
 
 pagina = f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(tit)} – Ebook | KAO Psicologia</title><meta name="description" content="{e(testo(t['lead'])[:155])}"><meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="/img/icona.png"><link rel="preload" href="/font/playfair-700.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}</style></head><body>
+<link rel="icon" href="/img/icona.png"><link rel="preload" href="/font/playfair-700.woff2" as="font" type="font/woff2" crossorigin><style>{CSS}@media(max-width:620px){{.grid{{grid-template-columns:1fr 1fr!important;gap:12px}}.item>div{{padding:10px 10px 14px}}.item h3{{font-size:15px}}.item p{{display:none}}.prezzo{{font-size:22px}}.btn.mini{{font-size:12px;padding:8px 8px}}}}</style></head><body>
 <header class="top"><div class="wrap"><span class="logo">KAO <b>PSICOLOGIA</b></span></div></header>
 {corpo}
 <footer><div class="wrap">© {datetime.date.today().year} KAO Psicologia · Contenuti di divulgazione: non sostituiscono il parere di uno psicologo · <a href="/privacy/">Privacy</a> · <a href="/termini/">Termini</a></div></footer>
